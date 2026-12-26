@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan 2027 — April Adventure</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f7f5f0; color: #2c2c2c; }
+
+  .hero {
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #9b2335 100%);
+    color: #fff;
+    padding: 52px 40px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '⛩';
+    position: absolute;
+    font-size: 240px;
+    opacity: .04;
+    top: -20px;
+    right: -20px;
+    line-height: 1;
+  }
+  .hero .eyebrow { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; opacity: .7; margin-bottom: 12px; font-family: Helvetica, Arial, sans-serif; }
+  .hero h1 { font-size: 50px; font-weight: normal; letter-spacing: 1px; line-height: 1.15; }
+  .hero .subtitle { font-size: 18px; margin-top: 10px; opacity: .9; font-style: italic; }
+  .hero .dates { font-size: 14px; margin-top: 8px; opacity: .7; letter-spacing: 2px; font-family: Helvetica, Arial, sans-serif; text-transform: uppercase; }
+
+  .strip { background: #0f1221; display: flex; justify-content: center; flex-wrap: wrap; gap: 0; }
+  .strip-item { color: #fff; padding: 18px 28px; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
+  .strip-item:last-child { border-right: none; }
+  .strip-item .sl { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; opacity: .55; font-family: Helvetica, Arial, sans-serif; margin-bottom: 4px; }
+  .strip-item .sv { font-size: 15px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; }
+
+  .timeline { max-width: 820px; margin: 0 auto; padding: 44px 20px 60px; }
+
+  .timeline-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 20px; }
+  .timeline-controls button {
+    font-size: 11px; font-family: Helvetica, Arial, sans-serif; letter-spacing: 1px;
+    text-transform: uppercase; padding: 6px 16px; border-radius: 20px;
+    border: 1px solid #d0ccc4; background: #fff; color: #666; cursor: pointer;
+  }
+  .timeline-controls button:hover { background: #f5f2ee; }
+
+  .day { display: grid; grid-template-columns: 80px 1fr; gap: 0 20px; }
+  .day-label { text-align: right; padding-top: 16px; }
+  .day-label .dow { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #999; font-family: Helvetica, Arial, sans-serif; }
+  .day-label .num { font-size: 32px; font-weight: bold; color: #9b2335; line-height: 1; }
+  .day-label .mon { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 1px; font-family: Helvetica, Arial, sans-serif; }
+
+  .day-content { border-left: 2px solid #ddd; padding: 0 0 36px 22px; position: relative; }
+  .day-content::before {
+    content: ''; position: absolute; left: -7px; top: 20px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #9b2335; border: 2px solid #f7f5f0;
+  }
+  .day-title { font-size: 21px; color: #1a1a2e; padding-top: 12px; margin-bottom: 3px; }
+  .day-loc { font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; color: #9b2335; margin-bottom: 14px; font-family: Helvetica, Arial, sans-serif; }
+
+  details.event { background: #fff; border-radius: 8px; margin-bottom: 9px; box-shadow: 0 1px 3px rgba(0,0,0,0.07); overflow: hidden; }
+  details.event > summary {
+    display: flex; gap: 12px; list-style: none; cursor: pointer;
+    padding: 13px 16px; align-items: flex-start; user-select: none;
+  }
+  details.event > summary::-webkit-details-marker { display: none; }
+  details.event > summary::marker { display: none; }
+  details.event > summary:hover { background: #fafaf8; }
+
+  .ei { font-size: 20px; flex-shrink: 0; padding-top: 1px; }
+  .eb { flex: 1; min-width: 0; }
+  .et { font-size: 14px; font-weight: bold; color: #1a1a2e; margin-bottom: 2px; font-family: Helvetica, Arial, sans-serif; }
+  .es { font-size: 12px; color: #888; font-family: Helvetica, Arial, sans-serif; line-height: 1.4; }
+
+  .toggle-chevron {
+    margin-left: auto; flex-shrink: 0; color: #ccc; font-size: 16px;
+    padding-top: 0; line-height: 1.4; transition: transform 0.2s ease;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+  details.event[open] > summary .toggle-chevron { transform: rotate(90deg); }
+
+  .event-detail { padding: 0 16px 13px 48px; border-top: 1px solid #f5f2ee; }
+  .event-detail .ed { font-size: 13px; color: #555; line-height: 1.65; padding-top: 10px; }
+  .event-detail .em { font-size: 11px; color: #999; margin-top: 6px; font-family: Helvetica, Arial, sans-serif; }
+
+  .tag { display: inline-block; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: .8px; padding: 2px 8px; border-radius: 20px; margin-right: 4px; font-family: Helvetica, Arial, sans-serif; }
+  .tc { background: #dcfce7; color: #166534; }
+  .tw { background: #fef9c3; color: #854d0e; }
+  .tb { background: #fee2e2; color: #991b1b; }
+  .td { background: #f1f5f9; color: #475569; }
+
+  .note { background: #fff8f0; border-left: 3px solid #c9973a; padding: 11px 15px; border-radius: 0 7px 7px 0; font-size: 13px; color: #555; margin-bottom: 9px; line-height: 1.65; }
+  .alert { background: #fff1f2; border-left: 3px solid #9b2335; padding: 11px 15px; border-radius: 0 7px 7px 0; font-size: 13px; color: #555; margin-bottom: 9px; line-height: 1.65; }
+
+  .section-label { text-align: center; margin: 8px 0 24px; position: relative; }
+  .section-label::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e5e0d8; }
+  .section-label span { position: relative; background: #f7f5f0; padding: 0 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: #aaa; font-family: Helvetica, Arial, sans-serif; }
+
+  .checklist-wrap { max-width: 820px; margin: 0 auto 50px; padding: 0 20px; }
+  .checklist { background: #fff; border-radius: 10px; box-shadow: 0 1px 5px rgba(0,0,0,0.08); overflow: hidden; }
+  .cl-header { background: #1a1a2e; color: #fff; padding: 14px 22px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-family: Helvetica, Arial, sans-serif; }
+  .cl-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .cl-col { padding: 18px 22px; }
+  .cl-col:first-child { border-right: 1px solid #f0ede8; }
+  .cl-col-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; font-family: Helvetica, Arial, sans-serif; }
+  .cl-col-title.green { color: #16a34a; }
+  .cl-col-title.red { color: #9b2335; }
+  .cl-col ul { list-style: none; }
+  .cl-col li { font-size: 13px; line-height: 2.1; color: #333; }
+
+  .tips { max-width: 820px; margin: 0 auto 50px; padding: 0 20px; }
+  .tips-inner { background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff; border-radius: 10px; padding: 28px 28px; }
+  .tips-inner h3 { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; opacity: .6; margin-bottom: 18px; font-family: Helvetica, Arial, sans-serif; }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tip-card { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 14px 16px; }
+  .tip-card .tc-title { font-size: 13px; font-weight: bold; margin-bottom: 6px; font-family: Helvetica, Arial, sans-serif; }
+  .tip-card .tc-body { font-size: 12px; opacity: .8; line-height: 1.65; font-family: Helvetica, Arial, sans-serif; }
+
+  footer { text-align: center; padding: 24px; color: #bbb; font-size: 11px; font-family: Helvetica, Arial, sans-serif; letter-spacing: 1px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 32px 16px 24px; }
+    .hero h1 { font-size: 30px; }
+    .hero .subtitle { font-size: 14px; }
+    .strip { flex-direction: column; align-items: stretch; }
+    .strip-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px 20px; }
+    .strip-item:last-child { border-bottom: none; }
+    .timeline { padding: 20px 12px 36px; }
+    .day { grid-template-columns: 50px 1fr; gap: 0 10px; }
+    .day-label .num { font-size: 22px; }
+    .day-content { padding: 0 0 24px 14px; }
+    .day-title { font-size: 16px; }
+    .cl-grid { grid-template-columns: 1fr; }
+    .cl-col:first-child { border-right: none; border-bottom: 1px solid #f0ede8; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .tips-inner { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Family Trip</div>
+  <h1>Japan 2027</h1>
+  <div class="subtitle">Tokyo · Kyoto · Cherry Blossom Season</div>
+  <div class="dates">April 1 – 10, 2027 &nbsp;·&nbsp; Jeb, Elizabeth &amp; Taylor Insley</div>
+  <div style="font-size:11px;opacity:.5;margin-top:10px;font-family:Helvetica,Arial,sans-serif;letter-spacing:1px;">Updated December 26, 2026</div>
+</div>
+
+<div class="strip">
+  <div class="strip-item"><div class="sl">Fly Out</div><div class="sv">Apr 1 · LAX</div></div>
+  <div class="strip-item"><div class="sl">Arrive Tokyo</div><div class="sv">Apr 2 · HND</div></div>
+  <div class="strip-item"><div class="sl">Tokyo</div><div class="sv">Apr 2–6</div></div>
+  <div class="strip-item"><div class="sl">Kyoto</div><div class="sv">Apr 6–9</div></div>
+  <div class="strip-item"><div class="sl">Fly Home</div><div class="sv">Apr 10 · HND</div></div>
+  <div class="strip-item"><div class="sl">Total</div><div class="sv">9 Nights</div></div>
+</div>
+
+<!-- Still Needed Banner -->
+<div style="background:#fff1f2;border-top:3px solid #9b2335;border-bottom:3px solid #9b2335;padding:22px 28px;max-width:100%;">
+  <div style="max-width:820px;margin:0 auto;">
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#9b2335;font-family:Helvetica,Arial,sans-serif;font-weight:bold;margin-bottom:14px;">⚡ Open Action Items</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+      <div style="background:#fff;border-radius:8px;padding:12px 14px;border-left:3px solid #9b2335;">
+        <div style="font-size:12px;font-weight:bold;font-family:Helvetica,Arial,sans-serif;color:#1a1a2e;">📁 Jeb's Flight Conf #</div>
+        <div style="font-size:12px;color:#555;margin-top:4px;font-family:Helvetica,Arial,sans-serif;">Same UA39/UA38 itinerary — drop in Japan folder</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:12px 14px;border-left:3px solid #9b2335;">
+        <div style="font-size:12px;font-weight:bold;font-family:Helvetica,Arial,sans-serif;color:#1a1a2e;">📁 Tokyo Airbnb Conf #</div>
+        <div style="font-size:12px;color:#555;margin-top:4px;font-family:Helvetica,Arial,sans-serif;">Booked Apr 2–6 · drop confirmation email in Japan folder</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:12px 14px;border-left:3px solid #9b2335;">
+        <div style="font-size:12px;font-weight:bold;font-family:Helvetica,Arial,sans-serif;color:#1a1a2e;">🪪 Get IDPs</div>
+        <div style="font-size:12px;color:#555;margin-top:4px;font-family:Helvetica,Arial,sans-serif;">International Driving Permit required for kart tour — apply via AAA</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:12px 14px;border-left:3px solid #9b2335;">
+        <div style="font-size:12px;font-weight:bold;font-family:Helvetica,Arial,sans-serif;color:#1a1a2e;">🚅 Book Shinkansen</div>
+        <div style="font-size:12px;color:#555;margin-top:4px;font-family:Helvetica,Arial,sans-serif;">Tokyo → Kyoto Apr 6 · depart ~12:30 PM · ~2h 15m</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:12px 14px;border-left:3px solid #c9973a;">
+        <div style="font-size:12px;font-weight:bold;font-family:Helvetica,Arial,sans-serif;color:#1a1a2e;">📋 Kyoto Cancel Deadline</div>
+        <div style="font-size:12px;color:#555;margin-top:4px;font-family:Helvetica,Arial,sans-serif;">Free cancel at The Chapter Kyoto until <strong>Apr 4, 2027</strong> 11:59 PM local</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:12px 14px;border-left:3px solid #c9973a;">
+        <div style="font-size:12px;font-weight:bold;font-family:Helvetica,Arial,sans-serif;color:#1a1a2e;">🛂 Passport Copies</div>
+        <div style="font-size:12px;color:#555;margin-top:4px;font-family:Helvetica,Arial,sans-serif;">Required at all accommodations under Japan Hotel Act</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="timeline">
+
+  <div class="timeline-controls">
+    <button onclick="document.querySelectorAll('details.event').forEach(d=>d.open=true)">Expand All</button>
+    <button onclick="document.querySelectorAll('details.event').forEach(d=>d.open=false)">Collapse All</button>
+  </div>
+
+  <div class="section-label"><span>Departure</span></div>
+
+  <!-- Apr 1 -->
+  <div class="day">
+    <div class="day-label"><div class="dow">Thu</div><div class="num">1</div><div class="mon">Apr</div></div>
+    <div class="day-content">
+      <div class="day-title">Departure Day</div>
+      <div class="day-loc">Los Angeles (LAX) → Tokyo Haneda (HND)</div>
+      <details class="event">
+        <summary>
+          <div class="ei">✈️</div>
+          <div class="eb">
+            <div class="et">UA39 — Los Angeles (LAX) → Tokyo Haneda (HND)</div>
+            <div class="es">Apr 1, 11:20 AM → Apr 2, 3:05 PM · United Premium Plus · Elizabeth + Taylor</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Departs <strong>11:20 AM</strong> · Arrives <strong>Apr 2, 3:05 PM</strong> · ~13h 45m (crosses date line)<br>
+          United Premium Plus (Class A) · 2 passengers: Elizabeth Ann Insley + Taylor Seddon Insley<br>
+          eTickets: 0162168196995 (Elizabeth) · 0162168196996 (Taylor)<br>
+          Seats: TBD (not yet assigned)<br><br>
+          <em>Non-refundable fare — NONREF/0VALUAFTDPT. No value after departure.</em></div>
+          <div class="em"><span class="tag tc">✓ Confirmed</span> Conf MX1PLP · Jeb on same flight, 2nd conf # TBD</div>
+        </div>
+      </details>
+      <div class="note">💡 <strong>Packing note:</strong> Everyone driving the go-karts needs their IDP + regular license + passport on the day of the tour. Keep them accessible, not in checked bags.</div>
+    </div>
+  </div>
+
+  <div class="section-label"><span>Tokyo · 4 Nights</span></div>
+
+  <!-- Apr 2 -->
+  <div class="day">
+    <div class="day-label"><div class="dow">Fri</div><div class="num">2</div><div class="mon">Apr</div></div>
+    <div class="day-content">
+      <div class="day-title">Arrive Tokyo</div>
+      <div class="day-loc">Tokyo Haneda (HND) → Minato-ku</div>
+      <details class="event">
+        <summary>
+          <div class="ei">🛬</div>
+          <div class="eb">
+            <div class="et">Arrive Tokyo Haneda (HND) — 3:05 PM</div>
+            <div class="es">Customs + bags · Transfer to Minato-ku · Check-in after 4 PM</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">
+            <strong>Your timeline:</strong><br>
+            · <strong>3:05 PM</strong> — Land at HND<br>
+            · <strong>~3:45 PM</strong> — Clear customs + bags (allow 40 min)<br>
+            · <strong>~4:00 PM</strong> — Transfer to Minato-ku (~30 min by Keikyu Monorail to Hamamatsucho, then taxi; or taxi direct ~40 min, ~¥3,500–5,000)<br>
+            · <strong>4:00 PM</strong> — Airbnb check-in opens — arriving right on time<br><br>
+            <em>Haneda is Tokyo's closest airport — much easier transit than Narita. Keikyu Airport line is fast and direct. IC card (Suica) works at the gate.</em>
+          </div>
+        </div>
+      </details>
+      <details class="event">
+        <summary>
+          <div class="ei">🏠</div>
+          <div class="eb">
+            <div class="et">Minato-ku Airbnb — Near Tokyo Tower</div>
+            <div class="es">Apr 2–6 · 4 nights · 3 bedrooms · Check-in 4 PM · Superhost Kay · 4.97★</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Entire 50 sqm apartment · Minato-ku, Tokyo · 3rd floor, no elevator<br>
+          <strong>Bedrooms:</strong> Bedroom 1 — queen · Bedroom 2 — queen · Bedroom 3 / Living room — king + sofa bed<br>
+          <strong>Location:</strong> Tokyo Tower 5 min walk · Ginza 5 min · Tokyo Station 10 min · Roppongi 10 min<br>
+          Fully renovated 2025 · Kitchen + washer/dryer + AC all rooms · Host: Kay (Superhost, 4.97★, 64 reviews)<br><br>
+          <strong>House rules:</strong> Quiet hours 8 PM–8 AM · Strict no-smoking ($300 penalty) · No parking · No luggage storage before/after check-in · Passport copy required (Japan Hotel Act) · 3rd floor, no elevator</div>
+          <div class="em"><span class="tag tw">Conf # Pending</span> Booked — drop confirmation email in Japan folder · Check-out Apr 6, 10 AM</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Apr 3–5 -->
+  <div class="day">
+    <div class="day-label"><div class="dow">Sat–Mon</div><div class="num">3–5</div><div class="mon">Apr</div></div>
+    <div class="day-content">
+      <div class="day-title">Tokyo — City Days</div>
+      <div class="day-loc">Minato-ku · Shibuya · Shinjuku · Asakusa · Ginza</div>
+      <details class="event">
+        <summary>
+          <div class="ei">🗼</div>
+          <div class="eb">
+            <div class="et">Tokyo Neighborhoods &amp; Landmarks</div>
+            <div class="es">Tokyo Tower · Shibuya Crossing · Senso-ji · Tsukiji · teamLab · Meiji Shrine</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">
+            <strong>Must-do:</strong><br>
+            · <strong>Tokyo Tower</strong> — 5 min walk from the apartment; go at night for the lit-up view<br>
+            · <strong>Shibuya Crossing</strong> — the world's busiest pedestrian crossing; best seen from the Starbucks or Mag's Park observation deck above<br>
+            · <strong>Senso-ji Temple, Asakusa</strong> — Tokyo's oldest temple; arrive early (before 8 AM) to beat the crowds<br>
+            · <strong>Tsukiji Outer Market</strong> — fresh sushi and seafood for breakfast/brunch; closes by noon<br>
+            · <strong>teamLab Planets or Borderless</strong> — immersive digital art, completely unlike anything else; <em>book in advance online</em><br>
+            · <strong>Meiji Shrine, Harajuku</strong> — serene forest walk into the city's most important Shinto shrine<br>
+            · <strong>Shinjuku Gyoen</strong> — Tokyo's best park; sakura should still be late-season in early April<br>
+            · <strong>Akihabara</strong> — electronics, anime, and gaming district; overwhelming and fascinating<br>
+            · <strong>Shimokitazawa</strong> — Tokyo's coolest neighborhood for vintage shops, jazz bars, and coffee
+          </div>
+          <div class="em"><span class="tag td">IC Card (Suica)</span> Load ¥5,000–10,000 on arrival — works on all trains, buses, and most convenience stores</div>
+        </div>
+      </details>
+      <details class="event">
+        <summary>
+          <div class="ei">🍜</div>
+          <div class="eb">
+            <div class="et">Tokyo Food — Where to Eat</div>
+            <div class="es">Ramen · Sushi · Yakitori · Izakaya · Conveyor belt · Convenience store morning</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">
+            <strong>Can't Miss:</strong><br>
+            · <strong>Tsukiji breakfast sushi</strong> — walk through the outer market, grab a tuna bowl or fresh uni at one of the counter spots; arrive by 8 AM for best selection<br>
+            · <strong>Ramen</strong> — Ichiran (solo booths, intense tonkotsu) for the experience; Fuunji in Shinjuku for tsukemen (dipping noodles)<br>
+            · <strong>Yakitori under the tracks</strong> — Yurakucho or Shimbashi, tiny izakayas under the elevated train tracks; smoky chicken skewers with cold Sapporo<br>
+            · <strong>7-Eleven or FamilyMart breakfast</strong> — do it at least once; onigiri, egg salad sandwich, and a Boss coffee. Genuinely good.<br><br>
+            <strong>Book Ahead:</strong><br>
+            · <strong>Sushi Saito or any top omakase</strong> — if you want a serious sushi dinner, book months in advance. Otherwise, Sushi Yoshitake or Sushi Sho are more accessible.<br>
+            · <strong>Sukiyabashi Jiro Honten</strong> — the Jiro of Jiro Dreams of Sushi; reservations through hotel concierge only<br><br>
+            <strong>Casual:</strong><br>
+            · <strong>Ginza Six basement</strong> — 5 min walk from apartment; extraordinary food hall, every cuisine, eat standing or find a seat
+          </div>
+          <div class="em"><span class="tag td">Tip</span> Restaurants often don't accept credit cards — keep ¥10,000–20,000 cash on hand at all times</div>
+        </div>
+      </details>
+      <details class="event">
+        <summary>
+          <div class="ei">🏎️</div>
+          <div class="eb">
+            <div class="et">Tokyo Kart Tour — Street Go-Karts (Date TBD)</div>
+            <div class="es">Banana Kart Japan · 4 Chome-25-6 Yotsuya, Shinjuku · IDP + license + passport required</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Street go-kart tour through Tokyo on public roads — dress up, follow a guide through famous neighborhoods<br><br>
+          <strong>Meeting point:</strong> BANANA KART JAPAN Shop · 4 Chome-25-6 Yotsuya, Shinjuku City, Tokyo<br><br>
+          <strong>⚠️ Each driver must bring ALL THREE:</strong><br>
+          · <strong>IDP</strong> — International Driving Permit (apply via AAA before trip; bring passport photos + valid license)<br>
+          · <strong>Regular driver's license</strong><br>
+          · <strong>Passport</strong><br><br>
+          <em>No IDP = cannot drive. Apply through AAA at least 2 weeks before departure.</em></div>
+          <div class="em"><span class="tag tc">✓ Booked via Headout</span> concierge.headout.com/dcDYGRh9 · Assign a date during Tokyo days</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Apr 6 -->
+  <div class="day">
+    <div class="day-label"><div class="dow">Mon</div><div class="num">6</div><div class="mon">Apr</div></div>
+    <div class="day-content">
+      <div class="day-title">Tokyo → Kyoto</div>
+      <div class="day-loc">Minato-ku → Tokyo Station → Kyoto</div>
+      <div class="alert">🚅 <strong>Timing is tight:</strong> Airbnb checkout is 10 AM. Shinkansen to Kyoto takes ~2h 15m. Depart Tokyo Station by <strong>12:30 PM</strong> at the latest to reach The Chapter Kyoto by 3 PM check-in.</div>
+      <details class="event">
+        <summary>
+          <div class="ei">🏠</div>
+          <div class="eb">
+            <div class="et">Airbnb Checkout — 10:00 AM</div>
+            <div class="es">Pack night before · Leave key · Station is 10 min walk</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Check out by 10:00 AM sharp — no late checkout on departure day unless arranged in advance.<br>
+          Pack bags the night before. Tokyo Station (for Shinkansen) is ~10 min walk from the apartment.<br><br>
+          <em>No luggage storage at the Airbnb — use coin lockers at Tokyo Station if needed while sightseeing before the train.</em></div>
+        </div>
+      </details>
+      <details class="event">
+        <summary>
+          <div class="ei">🚅</div>
+          <div class="eb">
+            <div class="et">Shinkansen — Tokyo Station → Kyoto Station</div>
+            <div class="es">Tokaido Shinkansen · ~2h 15m · Depart by 12:30 PM · Reserved seats recommended</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Tokaido Shinkansen (Nozomi or Hikari) · Tokyo Station → Kyoto Station · <strong>~2h 15m</strong><br><br>
+          <strong>Booking options:</strong><br>
+          · JR website (english.jr-central.co.jp) in advance — recommended<br>
+          · Smart EX app (Japanese credit card required)<br>
+          · Ticket window at Tokyo Station on the day (allow extra time)<br><br>
+          <strong>At Kyoto Station:</strong> The Chapter Kyoto is ~15 min taxi from Kyoto Station (¥1,500–2,000), or subway Karasuma Line + Hankyu to Kyoto-Kawaramachi (~20 min)</div>
+          <div class="em"><span class="tag tb">⚡ Book ahead</span> Reserved seats sell out in sakura season — book as soon as dates are confirmed</div>
+        </div>
+      </details>
+      <details class="event">
+        <summary>
+          <div class="ei">🏨</div>
+          <div class="eb">
+            <div class="et">The Chapter Kyoto — Check-In 3:00 PM</div>
+            <div class="es">341 Shimizu-cho, Kawaramachi-dori · Tribute Portfolio · Your24 eligible · Conf #30298530 &amp; #30298532</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">341 Shimizu-cho, Kawaramachi-dori, Nijyo-agaru, Nakagyo-ku, Kyoto 604-0911<br>
+          Phone: +81-75-2213220<br>
+          <strong>2 rooms booked:</strong> Superior Room w/ Shower, Guest room, 2 Twin (219,000 points each, 438,000 total)<br>
+          <strong>Free cancel until:</strong> Sun Apr 4, 2027 at 11:59 PM local time<br><br>
+          <strong>Ambassador Elite benefits:</strong> Your24 check-in flexibility · 75% Elite bonus points · Welcome gift (1,000 pts or F&amp;B)<br>
+          <strong>No parking</strong> — use public transit or taxi. IC card works on Kyoto buses and subway.<br>
+          <strong>Local accommodation tax:</strong> JPY 200–10,000/person/night (not covered by points)</div>
+          <div class="em"><span class="tag tc">✓ Confirmed</span> Room 1: #30298530 · Room 2: #30298532 · Marriott Bonvoy</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="section-label"><span>Kyoto · 3 Nights</span></div>
+
+  <!-- Apr 7–8 -->
+  <div class="day">
+    <div class="day-label"><div class="dow">Tue–Wed</div><div class="num">7–8</div><div class="mon">Apr</div></div>
+    <div class="day-content">
+      <div class="day-title">Kyoto — Temples, Geisha &amp; Gardens</div>
+      <div class="day-loc">Kyoto · Gion · Arashiyama · Fushimi</div>
+      <details class="event">
+        <summary>
+          <div class="ei">⛩️</div>
+          <div class="eb">
+            <div class="et">Kyoto Highlights</div>
+            <div class="es">Fushimi Inari · Arashiyama · Kinkaku-ji · Gion · Nishiki Market · Philosopher's Path</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">
+            <strong>Must-do — Book Ahead:</strong><br>
+            · <strong>Fushimi Inari-taisha</strong> — 10,000 torii gates on the mountain; go at <strong>5–6 AM</strong> to avoid crowds and get the iconic photos without people; free entry, open 24h<br>
+            · <strong>Kinkaku-ji (Golden Pavilion)</strong> — book timed entry in advance; mornings only<br>
+            · <strong>Ryoan-ji</strong> — Kyoto's most famous rock garden; meditative, austere, beautiful<br><br>
+            <strong>Must-do — Walk Up:</strong><br>
+            · <strong>Gion in the evening</strong> — walk Hanamikoji-dori from 6–8 PM for the best chance of spotting a geiko or maiko heading to appointments; don't block their path or take close-up photos<br>
+            · <strong>Nishiki Market</strong> — 5 min walk from the hotel; Kyoto's "kitchen" — 400-year-old covered market, tsukemono (pickles), tofu donuts, skewered octopus; go mid-morning<br>
+            · <strong>Arashiyama Bamboo Grove</strong> — go by 7 AM before tour buses arrive; Tenryu-ji garden next door is worth the ¥500 entry<br>
+            · <strong>Philosopher's Path</strong> — canal walk lined with cherry trees; late-season sakura may still be on the trees in early April<br>
+            · <strong>Pontocho Alley</strong> — 2 min walk from the hotel; narrow lantern-lit alley of restaurants running parallel to the river; walk it before or after dinner
+          </div>
+          <div class="em"><span class="tag td">Tip</span> Kyoto is walkable from the hotel — The Chapter is central Kyoto, equidistant from Gion, Nishiki, and Pontocho</div>
+        </div>
+      </details>
+      <details class="event">
+        <summary>
+          <div class="ei">🍱</div>
+          <div class="eb">
+            <div class="et">Kyoto Food &amp; Drinks</div>
+            <div class="es">Kaiseki · Tofu ryori · Pontocho dinner · Sake tasting · Matcha everywhere</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">
+            <strong>Book Ahead — Special Occasion:</strong><br>
+            · <strong>Kaiseki dinner</strong> — Kyoto's haute cuisine, multi-course seasonal meal. Kikunoi Honten (Michelin 3-star) or Nakamura (350 years old, affordable by kaiseki standards). <em>Book now — April is peak season.</em><br>
+            · <strong>Dinner in Pontocho</strong> — the alley 2 min from the hotel; walk it first and pick the spot, or book Mizai or Tankuma Kitamise for high-end options<br><br>
+            <strong>Casual:</strong><br>
+            · <strong>Nishiki Market for lunch</strong> — graze on pickles, grilled mochi, fresh yudofu (tofu), crab croquettes. Walk and eat.<br>
+            · <strong>Tofu kaiseki at Tousuiro</strong> — Kyoto's tofu cuisine (yudofu) done elegantly; moderate price, great for a quieter lunch<br>
+            · <strong>Matcha</strong> — Itohkyuemon in Fushimi or Tsujiri anywhere; get the matcha parfait at least once<br>
+            · <strong>Sake at Fushimi</strong> — Kyoto's sake district, 10 min from Fushimi Inari; free tastings at Gekkeikan Okura museum
+          </div>
+          <div class="em"><span class="tag tb">Book Now</span> Kaiseki restaurants in April fill months in advance</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Apr 9 -->
+  <div class="day">
+    <div class="day-label"><div class="dow">Thu</div><div class="num">9</div><div class="mon">Apr</div></div>
+    <div class="day-content">
+      <div class="day-title">Kyoto Checkout → Back to Tokyo</div>
+      <div class="day-loc">Kyoto → Tokyo · 1 Night</div>
+      <details class="event">
+        <summary>
+          <div class="ei">🏨</div>
+          <div class="eb">
+            <div class="et">The Chapter Kyoto — Checkout 12:00 PM</div>
+            <div class="es">Your24 applies — if checked in at 3 PM, can keep room until 3 PM; request at check-in</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Standard checkout is 12:00 PM. <strong>Your24 benefit</strong> allows you to keep the room until the same time you checked in (3 PM) — request this benefit at check-in. Subject to availability.<br><br>
+          <em>Luggage storage available at the hotel after checkout while sightseeing.</em></div>
+          <div class="em"><span class="tag tc">Your24 Eligible</span> Request at check-in for a 3 PM checkout</div>
+        </div>
+      </details>
+      <details class="event">
+        <summary>
+          <div class="ei">🚅</div>
+          <div class="eb">
+            <div class="et">Shinkansen — Kyoto Station → Tokyo</div>
+            <div class="es">~2h 15m · Afternoon departure · Allow time for 1 night hotel before Apr 10 flight</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Return Shinkansen to Tokyo. HND departure on Apr 10 is 6:05 PM — check in at HND by 4:00 PM.<br><br>
+          <strong>Apr 9–10 Tokyo accommodation: TBD</strong> — need 1 night hotel near HND or central Tokyo</div>
+          <div class="em"><span class="tag tb">⚡ Book</span> 1 night Tokyo hotel for Apr 9 — not yet arranged</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="section-label"><span>Departure</span></div>
+
+  <!-- Apr 10 -->
+  <div class="day">
+    <div class="day-label"><div class="dow">Sat</div><div class="num">10</div><div class="mon">Apr</div></div>
+    <div class="day-content">
+      <div class="day-title">Fly Home</div>
+      <div class="day-loc">Tokyo Haneda (HND) → Los Angeles (LAX)</div>
+      <div class="note">🕐 Flight departs 6:05 PM — be at HND by <strong>4:00 PM</strong>. The return arrives LAX 12:15 PM the <em>same day</em> — crossing the date line westbound to eastbound gains back the day.</div>
+      <details class="event">
+        <summary>
+          <div class="ei">✈️</div>
+          <div class="eb">
+            <div class="et">UA38 — Tokyo Haneda (HND) → Los Angeles (LAX)</div>
+            <div class="es">Apr 10, 6:05 PM → 12:15 PM (same day) · United Premium Plus · Elizabeth + Taylor</div>
+          </div>
+          <span class="toggle-chevron">›</span>
+        </summary>
+        <div class="event-detail">
+          <div class="ed">Departs <strong>6:05 PM</strong> · Arrives <strong>12:15 PM same day</strong> (crosses date line, gains back the day) · ~9h 10m<br>
+          United Premium Plus (Class A) · 2 passengers: Elizabeth Ann Insley + Taylor Seddon Insley<br>
+          Seats: TBD (not yet assigned)<br><br>
+          <em>Non-refundable fare — NONREF/0VALUAFTDPT. No value after departure.</em></div>
+          <div class="em"><span class="tag tc">✓ Confirmed</span> Conf MX1PLP · Jeb on same flight, 2nd conf # TBD</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+</div>
+
+<!-- Checklist -->
+<div class="checklist-wrap">
+  <div class="checklist">
+    <div class="cl-header">Trip Checklist</div>
+    <div class="cl-grid">
+      <div class="cl-col">
+        <div class="cl-col-title green">✓ Confirmed</div>
+        <ul>
+          <li>✈️ UA39 — LAX → HND (Apr 1, 11:20 AM) · MX1PLP (Elizabeth + Taylor)</li>
+          <li>✈️ UA38 — HND → LAX (Apr 10, 6:05 PM) · MX1PLP (Elizabeth + Taylor)</li>
+          <li>🏠 Minato-ku Airbnb — Tokyo · Apr 2–6 · 4 nights · Superhost Kay</li>
+          <li>🏎️ Tokyo Kart Tour (Headout) · Banana Kart Japan, Yotsuya · Date TBD</li>
+          <li>🏨 The Chapter Kyoto — Apr 6–9 · 2 rooms · #30298530 &amp; #30298532</li>
+        </ul>
+      </div>
+      <div class="cl-col">
+        <div class="cl-col-title red">⚡ Action Required</div>
+        <ul>
+          <li>📁 Jeb's flight conf # (same UA39/UA38)</li>
+          <li>📁 Tokyo Airbnb conf # (drop in Japan folder)</li>
+          <li>🪪 IDPs for all drivers (apply via AAA)</li>
+          <li>🚅 Book Shinkansen Tokyo → Kyoto (Apr 6, depart ~12:30 PM)</li>
+          <li>🏨 Book 1 night Tokyo hotel (Apr 9) near HND</li>
+          <li>🛂 Passport copies for all accommodations</li>
+          <li>📋 Kyoto cancel deadline: Apr 4, 2027</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tips -->
+<div class="tips">
+  <div class="tips-inner">
+    <h3>Tips &amp; Know Before You Go</h3>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tc-title">🪪 IDP — Do Not Forget</div>
+        <div class="tc-body">Every driver on the kart tour needs an International Driving Permit. Apply at any AAA office (10 min, same day). Bring passport photos + valid driver's license. Without an IDP you cannot drive — not negotiable in Japan.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-title">💳 Cash Is King in Japan</div>
+        <div class="tc-body">Many restaurants, temples, and local shops are cash-only. Keep ¥10,000–20,000 on you at all times. 7-Eleven ATMs are the most reliable for international cards. Load a Suica IC card for all transit (vending machines at HND on arrival).</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-title">🌸 April = Peak Sakura Season</div>
+        <div class="tc-body">Cherry blossoms typically peak in Tokyo/Kyoto late March – early April. By Apr 2–9 you may catch late blooms or hanami (picnic) season. Fushimi Inari, Philosopher's Path, and Shinjuku Gyoen are stunning. Book everything — temples, trains, restaurants — well in advance.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-title">🚅 Shinkansen Tips</div>
+        <div class="tc-body">Tokyo → Kyoto on the Nozomi takes 2h 15m; Hikari takes ~2h 40m. Buy reserved seats in advance — April is the busiest Shinkansen month of the year. The Nozomi is faster but not covered by JR Pass (if purchased). Kyoto Station to The Chapter is a ¥1,500 taxi.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-title">🏠 Airbnb House Rules</div>
+        <div class="tc-body">3rd floor, no elevator — pack smart. Quiet hours 8 PM–8 AM strictly observed. Strict no-smoking ($300 penalty) — designated smoking areas are ~5 min walk. Remove shoes at the entrance (Japanese custom). No luggage storage before/after check-in.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-title">🏨 The Chapter Kyoto</div>
+        <div class="tc-body">Marriott Tribute Portfolio in central Kyoto. 2 min walk from Nishiki Market, 5 min from Gion, right on the Kamo River. Ambassador Elite Your24 benefit: keep your room until 3 PM on checkout day (request at check-in). Free cancel until Apr 4, 2027 — no changes after that without penalty.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Japan 2027 · Tokyo &amp; Kyoto · April 1–10 · Jeb, Elizabeth &amp; Taylor Insley · Updated December 2026</footer>
+
+</body>
+</html>
