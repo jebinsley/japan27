@@ -121,7 +121,43 @@
 
   footer { text-align: center; padding: 24px; color: #bbb; font-size: 11px; font-family: Helvetica, Arial, sans-serif; letter-spacing: 1px; }
 
+  .trains { max-width: 820px; margin: 0 auto; padding: 36px 20px 0; }
+  .trains-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .trains-header h2 { font-size: 22px; color: #1a1a2e; font-weight: normal; }
+  .trains-header .trains-sub { font-size: 12px; color: #9b2335; text-transform: uppercase; letter-spacing: 2px; font-family: Helvetica, Arial, sans-serif; }
+  .train-booking-box { background: #fff8f0; border: 1px solid #e8d5b8; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; font-size: 13px; color: #555; line-height: 1.65; }
+  .train-booking-box strong { color: #1a1a2e; }
+  .train-leg { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 20px; }
+  .train-leg-header { background: #1a1a2e; color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+  .train-leg-header .tl-icon { font-size: 20px; }
+  .train-leg-header .tl-title { font-size: 15px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; }
+  .train-leg-header .tl-sub { font-size: 12px; opacity: .65; font-family: Helvetica, Arial, sans-serif; margin-top: 2px; }
+  .train-leg-header .tl-badge { margin-left: auto; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 3px 12px; font-size: 11px; font-family: Helvetica, Arial, sans-serif; letter-spacing: .5px; }
+  .train-options-table { width: 100%; border-collapse: collapse; }
+  .train-options-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #999; font-family: Helvetica, Arial, sans-serif; padding: 10px 16px; text-align: left; border-bottom: 1px solid #f0ede8; background: #fafaf8; }
+  .train-options-table td { padding: 11px 16px; font-size: 13px; border-bottom: 1px solid #f5f2ee; color: #333; vertical-align: middle; }
+  .train-options-table tr:last-child td { border-bottom: none; }
+  .train-options-table tr.recommended td { background: #f0fdf4; }
+  .train-options-table tr.tight td { background: #fff9f0; }
+  .train-options-table .verdict { font-size: 11px; font-family: Helvetica, Arial, sans-serif; }
+  .train-options-table .verdict.good { color: #16a34a; font-weight: bold; }
+  .train-options-table .verdict.ok { color: #c9973a; font-weight: bold; }
+  .train-options-table .verdict.warn { color: #9b2335; font-weight: bold; }
+  .train-note { padding: 12px 16px; font-size: 12px; color: #777; font-family: Helvetica, Arial, sans-serif; border-top: 1px solid #f0ede8; background: #fafaf8; line-height: 1.6; }
+  .train-class-row { display: flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #f0ede8; }
+  .train-class-card { flex: 1; background: #f7f5f0; border-radius: 8px; padding: 12px 14px; }
+  .train-class-card.featured { background: #1a1a2e; color: #fff; }
+  .train-class-card .tcc-title { font-size: 12px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; margin-bottom: 4px; }
+  .train-class-card .tcc-price { font-size: 18px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; color: #9b2335; }
+  .train-class-card.featured .tcc-price { color: #c9973a; }
+  .train-class-card .tcc-desc { font-size: 11px; color: #888; font-family: Helvetica, Arial, sans-serif; margin-top: 3px; line-height: 1.5; }
+  .train-class-card.featured .tcc-desc { color: rgba(255,255,255,0.6); }
+
   @media (max-width: 640px) {
+    .trains { padding: 24px 12px 0; }
+    .train-class-row { flex-direction: column; gap: 8px; }
+    .train-options-table th, .train-options-table td { padding: 9px 10px; font-size: 12px; }
+  }
     .hero { padding: 32px 16px 24px; }
     .hero h1 { font-size: 30px; }
     .hero .subtitle { font-size: 14px; }
@@ -189,6 +225,145 @@
         <div style="font-size:12px;color:#555;margin-top:4px;font-family:Helvetica,Arial,sans-serif;">Required at all accommodations under Japan Hotel Act</div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Trains Section -->
+<div class="trains">
+  <div class="trains-header">
+    <div>
+      <div class="trains-sub">🚅 Booking Required</div>
+      <h2>Shinkansen — Tokyo ↔ Kyoto</h2>
+    </div>
+  </div>
+
+  <div class="train-booking-box">
+    <strong>Where to book:</strong> <a href="https://smart-ex.jp/en/" target="_blank" style="color:#9b2335;">Smart EX</a> (smart-ex.jp/en) — official JR Central app, available in the US, works with Visa/Mastercard/Amex. Register online, then book <strong>Green Car (First Class)</strong> on a <strong>Nozomi</strong> train. Free seat changes before departure. QR code boarding — no paper ticket needed.<br>
+    <strong style="color:#9b2335;">⚡ Book now</strong> — April 2027 dates are open and April is peak sakura season. Green Cars fill up months in advance.
+  </div>
+
+  <!-- Fare comparison -->
+  <div class="train-leg" style="margin-bottom:12px;">
+    <div class="train-leg-header">
+      <div class="tl-icon">💺</div>
+      <div>
+        <div class="tl-title">Seat Class Options</div>
+        <div class="tl-sub">Tokyo → Kyoto · per person, one way</div>
+      </div>
+    </div>
+    <div class="train-class-row">
+      <div class="train-class-card">
+        <div class="tcc-title">Ordinary Reserved</div>
+        <div class="tcc-price">~¥14,170</div>
+        <div class="tcc-desc">~$94 USD · 2+3 seat rows · Standard seats · Fine for 2h 15m</div>
+      </div>
+      <div class="train-class-card featured">
+        <div class="tcc-title">🌟 Green Car — First Class</div>
+        <div class="tcc-price">~¥19,590</div>
+        <div class="tcc-desc">~$130 USD · 2+2 seat rows, wider &amp; recline further · Footrest · Power outlets · Less crowded · Recommended</div>
+      </div>
+    </div>
+    <div class="train-note">
+      <strong>For 3 people (Jeb, Elizabeth, Taylor):</strong> Green Car round trip ≈ ¥117,500 total (~$780 USD) · <strong>Gran Class</strong> (the tier above Green Car) is only on northern routes — not available on the Tokyo–Kyoto line. Green Car <em>is</em> first class here.
+    </div>
+  </div>
+
+  <!-- Leg 1: Apr 6 Tokyo → Kyoto -->
+  <div class="train-leg">
+    <div class="train-leg-header">
+      <div class="tl-icon">🚅</div>
+      <div>
+        <div class="tl-title">Apr 6 (Mon) — Tokyo Station → Kyoto Station</div>
+        <div class="tl-sub">Airbnb checkout 10:00 AM · The Chapter Kyoto check-in 3:00 PM · ~2h 15m on Nozomi</div>
+      </div>
+      <div class="tl-badge">Pick a train</div>
+    </div>
+    <table class="train-options-table">
+      <thead>
+        <tr>
+          <th>Depart Tokyo</th>
+          <th>Arrive Kyoto</th>
+          <th>Cushion to 3 PM</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>11:03 AM</strong></td>
+          <td>~1:18 PM</td>
+          <td>1h 42m</td>
+          <td><span class="verdict good">Most relaxed</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">Time for lunch near Kyoto Station first</span></td>
+        </tr>
+        <tr class="recommended">
+          <td><strong>11:33 AM</strong> ⭐</td>
+          <td>~1:48 PM</td>
+          <td>1h 12m</td>
+          <td><span class="verdict good">Recommended</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">Comfortable — easy taxi to hotel</span></td>
+        </tr>
+        <tr class="recommended">
+          <td><strong>12:03 PM</strong> ⭐</td>
+          <td>~2:18 PM</td>
+          <td>42 min</td>
+          <td><span class="verdict good">Recommended</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">Leaves morning free in Tokyo</span></td>
+        </tr>
+        <tr class="tight">
+          <td><strong>12:33 PM</strong></td>
+          <td>~2:48 PM</td>
+          <td>12 min</td>
+          <td><span class="verdict warn">Tight</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">Any delay = late check-in</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="train-note">Tokyo Station is a ~10 min walk from the Minato-ku Airbnb. <strong>Luggage tip:</strong> coin lockers at Tokyo Station if you want to explore before the train (Y700–900/locker). Check out of Airbnb at 10 AM, store bags, grab brunch, then board.</div>
+  </div>
+
+  <!-- Leg 2: Apr 9 Kyoto → Tokyo -->
+  <div class="train-leg">
+    <div class="train-leg-header">
+      <div class="tl-icon">🚅</div>
+      <div>
+        <div class="tl-title">Apr 9 (Thu) — Kyoto Station → Tokyo Station</div>
+        <div class="tl-sub">Chapter checkout 12 PM (or 3 PM with Your24) · Apr 10 flight departs HND 6:05 PM · Need HND by 4:00 PM</div>
+      </div>
+      <div class="tl-badge">Pick a train</div>
+    </div>
+    <table class="train-options-table">
+      <thead>
+        <tr>
+          <th>Depart Kyoto</th>
+          <th>Arrive Tokyo</th>
+          <th>HND arrival est.</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="recommended">
+          <td><strong>12:30 PM</strong> ⭐</td>
+          <td>~2:45 PM</td>
+          <td>~3:30 PM</td>
+          <td><span class="verdict good">Recommended</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">Standard 12 PM checkout · comfortable HND buffer</span></td>
+        </tr>
+        <tr class="recommended">
+          <td><strong>1:30 PM</strong> ⭐</td>
+          <td>~3:45 PM</td>
+          <td>~4:30 PM</td>
+          <td><span class="verdict good">Recommended</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">With 12 PM checkout · extra Kyoto time</span></td>
+        </tr>
+        <tr>
+          <td><strong>2:30 PM</strong></td>
+          <td>~4:45 PM</td>
+          <td>~5:30 PM</td>
+          <td><span class="verdict ok">OK if Your24</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">Only if 3 PM checkout confirmed · still makes flight</span></td>
+        </tr>
+        <tr class="tight">
+          <td><strong>3:30 PM</strong></td>
+          <td>~5:45 PM</td>
+          <td>~6:30 PM</td>
+          <td><span class="verdict warn">Too late</span><br><span style="font-size:11px;color:#888;font-family:Helvetica,Arial,sans-serif;">Flight departs 6:05 PM — will miss it</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="train-note"><strong>Your24 note:</strong> Request this Marriott Ambassador benefit at check-in — allows checkout at 3 PM instead of 12 PM. If confirmed, 2:30 PM departure works fine. If not, take the 12:30 or 1:30 PM train. · HND is 30–45 min from Tokyo Station (Keikyu Monorail or taxi).</div>
   </div>
 </div>
 
