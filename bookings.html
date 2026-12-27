@@ -268,7 +268,9 @@
     <button class="ct-btn" onclick="filterDining(this,'yakiniku')">🥩 Yakiniku</button>
     <button class="ct-btn" onclick="filterDining(this,'tempura')">🍤 Tempura</button>
     <button class="ct-btn" onclick="filterDining(this,'experience')">🎣 Experience</button>
-    <button class="ct-btn" onclick="filterDining(this,'casual')">🍜 Casual &amp; Ramen</button>
+    <button class="ct-btn" onclick="filterDining(this,'ramen')">🍜 Ramen</button>
+    <button class="ct-btn" onclick="filterDining(this,'casual')">🏮 Casual</button>
+    <button class="ct-btn" onclick="filterDining(this,'kyoto')">🏯 Kyoto Only</button>
   </div>
 
   <div class="rest-grid">
@@ -332,7 +334,36 @@
       <div class="rt-note">Arrive 7–8 AM for ultra-fresh counter sushi at dozens of small stalls. No reservation, no ceremony — just the best fish in the world served with rice. Great for a morning excursion on Apr 3 or 4.</div>
     </div>
 
+    <div class="rest-tile" data-cat="sushi">
+      <div class="rt-top">
+        <div class="rt-icon">🍣</div>
+        <div class="rt-info">
+          <div class="rt-name">Izuju — Kyoto Pressed Sushi</div>
+          <div class="rt-loc"><span class="rt-city kyo">Kyoto</span> · Gion · Near Yasaka Shrine</div>
+        </div>
+        <div class="rt-pick">🏮 Kyoto Tradition</div>
+      </div>
+      <div class="rt-price">¥¥ · ¥1,500–¥2,500/person</div>
+      <div class="rt-tags"><span class="rt-tag">Oshizushi (pressed)</span><span class="rt-tag">400-year tradition</span><span class="rt-tag">Gion location</span><span class="rt-tag">Walk-in</span></div>
+      <div class="rt-note">Completely different from Tokyo-style nigiri — Kyoto's oshizushi is pressed and vinegared, served room temperature. Historic Gion shop, no reservations needed, perfect Apr 7 or 8 lunch after temple walking.</div>
+    </div>
+
     <!-- ── YAKINIKU ── -->
+    <div class="rest-tile" data-cat="yakiniku">
+      <div class="rt-top">
+        <div class="rt-icon">🥩</div>
+        <div class="rt-info">
+          <div class="rt-name">Yoroniku</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Nishiazabu · 5–10 min walk from Airbnb</div>
+        </div>
+        <div class="rt-pick">👑 Destination Splurge</div>
+      </div>
+      <div class="rt-price">¥¥¥¥¥ · ¥25,000+/person</div>
+      <div class="rt-tags"><span class="rt-tag">Iconic space</span><span class="rt-tag">Premium A5 omakase</span><span class="rt-tag">Book 1–2 months ahead</span></div>
+      <div class="rt-note">One of Tokyo's most celebrated yakiniku restaurants — stunning interior, premium A5 omakase courses, literally walkable from the Airbnb. Reserve well in advance. The night-out equivalent of Yoshitake for sushi.</div>
+      <div class="rt-actions"><a href="https://www.pocketconcierge.jp/en/" target="_blank" class="btn-book btn-sm">Book → Pocket Concierge</a></div>
+    </div>
+
     <div class="rest-tile" data-cat="yakiniku">
       <div class="rt-top">
         <div class="rt-icon">🥩</div>
@@ -498,35 +529,64 @@
       <div class="rt-note">Order on a touch screen, your plates arrive in 30 seconds on a mini high-speed train. Fun and chaotic — great for a quick casual lunch between activities.</div>
     </div>
 
-    <!-- ── CASUAL / RAMEN ── -->
-    <div class="rest-tile" data-cat="casual">
+    <!-- ── RAMEN ── -->
+    <div class="rest-tile" data-cat="ramen">
+      <div class="rt-top">
+        <div class="rt-icon">🍜</div>
+        <div class="rt-info">
+          <div class="rt-name">Akanoren</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Nishi-Azabu · 5 min walk from Airbnb</div>
+        </div>
+        <div class="rt-pick">🏠 Right Next Door</div>
+      </div>
+      <div class="rt-price">¥ · ~¥850/person</div>
+      <div class="rt-tags"><span class="rt-tag">Tonkotsu shoyu</span><span class="rt-tag">Est. 1946</span><span class="rt-tag">Walk-in</span></div>
+      <div class="rt-note">The first Hakata-style ramen shop in the Kanto region (1946) — literally in the same neighborhood as the Airbnb. Classic tonkotsu shoyu, customizable richness. The easiest dinner on the trip.</div>
+    </div>
+
+    <div class="rest-tile" data-cat="ramen">
+      <div class="rt-top">
+        <div class="rt-icon">🍜</div>
+        <div class="rt-info">
+          <div class="rt-name">Iruca Tokyo</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Roppongi · 10 min from Airbnb</div>
+        </div>
+        <div class="rt-pick">⭐ Elevated Pick</div>
+      </div>
+      <div class="rt-price">¥¥ · ~¥2,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Michelin Bib Gourmand</span><span class="rt-tag">Refined shoyu</span><span class="rt-tag">Custom Arita bowls</span></div>
+      <div class="rt-note">Michelin Bib Gourmand — where ramen becomes art. Multiple broths blended, served in hand-crafted Arita porcelain. Best ramen experience of the trip if you want something beyond the classic.</div>
+    </div>
+
+    <div class="rest-tile" data-cat="ramen">
       <div class="rt-top">
         <div class="rt-icon">🍜</div>
         <div class="rt-info">
           <div class="rt-name">Ichiran Ramen</div>
-          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Multiple locations · Shibuya, Shinjuku</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shibuya + multiple locations</div>
         </div>
         <div class="rt-pick">🍜 Must-Try</div>
       </div>
-      <div class="rt-price">¥ · ¥1,000–¥2,000/person</div>
-      <div class="rt-tags"><span class="rt-tag">Solo booth seating</span><span class="rt-tag">Customize your bowl</span><span class="rt-tag">Walk-in</span></div>
-      <div class="rt-note">The solo-booth ramen experience — everyone in their own partition, customize richness/spice/garlic/noodle firmness on a slip of paper. The closest thing to a ramen ceremony.</div>
+      <div class="rt-price">¥ · ¥1,000–¥1,500/person</div>
+      <div class="rt-tags"><span class="rt-tag">Solo booth seating</span><span class="rt-tag">Fully customizable</span><span class="rt-tag">Walk-in</span></div>
+      <div class="rt-note">The ramen ceremony — everyone in their own private partition, customize richness/spice/garlic/noodle firmness on a slip of paper. English ordering. The most foreigner-friendly ramen experience in Japan.</div>
     </div>
 
-    <div class="rest-tile" data-cat="casual">
+    <div class="rest-tile" data-cat="ramen">
       <div class="rt-top">
         <div class="rt-icon">🍜</div>
         <div class="rt-info">
           <div class="rt-name">Ramen Fuunji</div>
-          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shinjuku · Famous tsukemen</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shinjuku · 25 min from Airbnb</div>
         </div>
-        <div class="rt-pick">🏆 Best Ramen</div>
+        <div class="rt-pick">🏆 Top Tsukemen</div>
       </div>
       <div class="rt-price">¥ · ¥900–¥1,500/person</div>
-      <div class="rt-tags"><span class="rt-tag">Tsukemen (dipping ramen)</span><span class="rt-tag">Arrive at opening</span><span class="rt-tag">Queue for it</span></div>
-      <div class="rt-note">One of Tokyo's most celebrated tsukemen shops. Go at 11 AM when it opens to beat the queue. The concentrated dipping broth is extraordinary — worth the detour to Shinjuku.</div>
+      <div class="rt-tags"><span class="rt-tag">Tsukemen (dipping ramen)</span><span class="rt-tag">Open 11 AM</span><span class="rt-tag">Queue for it</span></div>
+      <div class="rt-note">One of Tokyo's most celebrated tsukemen — thick noodles dipped in a concentrated, extraordinary broth. Arrive at 11 AM when it opens. Worth the Shinjuku detour.</div>
     </div>
 
+    <!-- ── CASUAL ── -->
     <div class="rest-tile" data-cat="casual">
       <div class="rt-top">
         <div class="rt-icon">🏮</div>
@@ -548,11 +608,11 @@
     document.querySelectorAll('.ct-btn').forEach(function(b) { b.classList.remove('active'); });
     btn.classList.add('active');
     document.querySelectorAll('.rest-tile').forEach(function(tile) {
-      if (cat === 'all' || tile.dataset.cat === cat) {
-        tile.classList.remove('hidden');
-      } else {
-        tile.classList.add('hidden');
-      }
+      var matchCat = cat === 'all' || tile.dataset.cat === cat;
+      var matchKyoto = cat === 'kyoto' && tile.querySelector('.rt-city.kyo');
+      var show = cat === 'all' || matchKyoto || (cat !== 'kyoto' && tile.dataset.cat === cat);
+      if (show) { tile.classList.remove('hidden'); }
+      else { tile.classList.add('hidden'); }
     });
   }
   </script>
