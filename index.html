@@ -121,6 +121,11 @@
 
   footer { text-align: center; padding: 24px; color: #bbb; font-size: 11px; font-family: Helvetica, Arial, sans-serif; letter-spacing: 1px; }
 
+  .tab-nav { background: #0f1221; display: flex; justify-content: center; gap: 4px; padding: 0 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .tab-nav a { color: rgba(255,255,255,0.55); font-size: 12px; font-family: Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: 2px; padding: 14px 22px; text-decoration: none; border-bottom: 3px solid transparent; transition: color .15s; }
+  .tab-nav a:hover { color: rgba(255,255,255,0.85); }
+  .tab-nav a.active { color: #fff; border-bottom-color: #9b2335; }
+
   .trains { max-width: 820px; margin: 0 auto; padding: 36px 20px 0; }
   .trains-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
   .trains-header h2 { font-size: 22px; color: #1a1a2e; font-weight: normal; }
@@ -193,6 +198,11 @@
   <div class="strip-item"><div class="sl">Kyoto</div><div class="sv">Apr 6–9</div></div>
   <div class="strip-item"><div class="sl">Fly Home</div><div class="sv">Apr 10 · HND</div></div>
   <div class="strip-item"><div class="sl">Total</div><div class="sv">9 Nights</div></div>
+</div>
+
+<div class="tab-nav">
+  <a href="index.html" class="active">📋 Itinerary</a>
+  <a href="bookings.html">🎫 Bookings</a>
 </div>
 
 <!-- Still Needed Banner -->

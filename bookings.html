@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan 2027 — Bookings</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f7f5f0; color: #2c2c2c; }
+
+  .hero {
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #9b2335 100%);
+    color: #fff; padding: 36px 40px 32px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before { content: '⛩'; position: absolute; font-size: 240px; opacity: .04; top: -20px; right: -20px; line-height: 1; }
+  .hero .eyebrow { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; opacity: .7; margin-bottom: 10px; font-family: Helvetica, Arial, sans-serif; }
+  .hero h1 { font-size: 38px; font-weight: normal; }
+  .hero .subtitle { font-size: 14px; margin-top: 6px; opacity: .7; letter-spacing: 2px; font-family: Helvetica, Arial, sans-serif; text-transform: uppercase; }
+
+  .strip { background: #0f1221; display: flex; justify-content: center; flex-wrap: wrap; }
+  .strip-item { color: #fff; padding: 14px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
+  .strip-item:last-child { border-right: none; }
+  .strip-item .sl { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; opacity: .55; font-family: Helvetica, Arial, sans-serif; margin-bottom: 3px; }
+  .strip-item .sv { font-size: 14px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; }
+
+  .tab-nav { background: #0f1221; display: flex; justify-content: center; gap: 4px; padding: 0 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .tab-nav a { color: rgba(255,255,255,0.55); font-size: 12px; font-family: Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: 2px; padding: 14px 22px; text-decoration: none; border-bottom: 3px solid transparent; }
+  .tab-nav a:hover { color: rgba(255,255,255,0.85); }
+  .tab-nav a.active { color: #fff; border-bottom-color: #9b2335; }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 36px 20px 60px; }
+
+  .section-head { margin: 0 0 18px; }
+  .section-head .sh-label { font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: #9b2335; font-family: Helvetica, Arial, sans-serif; margin-bottom: 5px; }
+  .section-head h2 { font-size: 22px; font-weight: normal; color: #1a1a2e; }
+
+  .booking-card {
+    background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 12px; overflow: hidden;
+    display: grid; grid-template-columns: 6px 1fr;
+  }
+  .booking-card .bc-stripe { }
+  .booking-card .bc-body { padding: 16px 18px; }
+
+  .bc-top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .bc-icon { font-size: 22px; flex-shrink: 0; }
+  .bc-name { font-size: 15px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; color: #1a1a2e; line-height: 1.3; }
+  .bc-sub { font-size: 12px; color: #888; font-family: Helvetica, Arial, sans-serif; margin-top: 2px; }
+  .bc-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; align-items: flex-start; padding-top: 2px; }
+
+  .badge { display: inline-block; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: .7px; padding: 3px 9px; border-radius: 20px; font-family: Helvetica, Arial, sans-serif; white-space: nowrap; }
+  .b-confirmed { background: #dcfce7; color: #166534; }
+  .b-book { background: #fee2e2; color: #991b1b; }
+  .b-booked { background: #dbeafe; color: #1e40af; }
+  .b-free { background: #f1f5f9; color: #475569; }
+  .b-optional { background: #fef9c3; color: #854d0e; }
+
+  .bc-details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .bc-detail-item .dil { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #aaa; font-family: Helvetica, Arial, sans-serif; margin-bottom: 3px; }
+  .bc-detail-item .div { font-size: 13px; color: #333; }
+
+  .bc-note { font-size: 12px; color: #666; line-height: 1.6; margin-bottom: 12px; font-family: Helvetica, Arial, sans-serif; }
+
+  .bc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-book { display: inline-block; background: #9b2335; color: #fff; font-size: 12px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; padding: 9px 18px; border-radius: 6px; text-decoration: none; }
+  .btn-book:hover { background: #7f1d2d; }
+  .btn-alt { display: inline-block; background: #fff; color: #1a1a2e; font-size: 12px; font-family: Helvetica, Arial, sans-serif; padding: 9px 18px; border-radius: 6px; text-decoration: none; border: 1px solid #ddd; }
+  .btn-alt:hover { background: #f5f2ee; }
+  .btn-confirmed { display: inline-block; background: #16a34a; color: #fff; font-size: 12px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; padding: 9px 18px; border-radius: 6px; text-decoration: none; cursor: default; }
+
+  .divider { margin: 32px 0 24px; position: relative; text-align: center; }
+  .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e5e0d8; }
+  .divider span { position: relative; background: #f7f5f0; padding: 0 16px; font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: #aaa; font-family: Helvetica, Arial, sans-serif; }
+
+  .timeline-hint { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.07); }
+  .timeline-hint h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #9b2335; font-family: Helvetica, Arial, sans-serif; margin-bottom: 12px; }
+  .th-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+  .th-day { background: #f7f5f0; border-radius: 6px; padding: 8px 10px; }
+  .th-day .thd-date { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #9b2335; font-family: Helvetica, Arial, sans-serif; margin-bottom: 3px; }
+  .th-day .thd-slot { font-size: 11px; color: #333; font-family: Helvetica, Arial, sans-serif; line-height: 1.5; }
+
+  footer { text-align: center; padding: 24px; color: #bbb; font-size: 11px; font-family: Helvetica, Arial, sans-serif; letter-spacing: 1px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 24px 16px 20px; }
+    .hero h1 { font-size: 26px; }
+    .strip { flex-direction: column; }
+    .strip-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .bc-details { grid-template-columns: 1fr 1fr; }
+    .page { padding: 20px 12px 40px; }
+    .th-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Japan 2027 · John, Elizabeth, Taylor &amp; Nicholas</div>
+  <h1>Bookings &amp; Planning</h1>
+  <div class="subtitle">April 1–10, 2027 · Tokyo &amp; Kyoto</div>
+</div>
+
+<div class="strip">
+  <div class="strip-item"><div class="sl">Flights</div><div class="sv">✓ All 4 confirmed</div></div>
+  <div class="strip-item"><div class="sl">Tokyo Hotel</div><div class="sv">✓ Airbnb booked</div></div>
+  <div class="strip-item"><div class="sl">Kyoto Hotel</div><div class="sv">✓ The Chapter</div></div>
+  <div class="strip-item"><div class="sl">Trains</div><div class="sv">⚡ Book on Smart EX</div></div>
+  <div class="strip-item"><div class="sl">Restaurants</div><div class="sv">⚡ 5–6 to book</div></div>
+</div>
+
+<div class="tab-nav">
+  <a href="index.html">📋 Itinerary</a>
+  <a href="bookings.html" class="active">🎫 Bookings</a>
+</div>
+
+<div class="page">
+
+  <!-- Suggested calendar -->
+  <div class="timeline-hint">
+    <h3>Suggested Dinner Calendar</h3>
+    <div class="th-grid">
+      <div class="th-day"><div class="thd-date">Apr 2 · Fri</div><div class="thd-slot">Arrive tired → Ginza Six food hall or konbini, casual</div></div>
+      <div class="th-day"><div class="thd-date">Apr 3 · Sat</div><div class="thd-slot">🎣 Zauo Shibuya (group experience)</div></div>
+      <div class="th-day"><div class="thd-date">Apr 4 · Sun</div><div class="thd-slot">🥩 Wagyu Kokon, Nishiazabu (10 min from Airbnb)</div></div>
+      <div class="th-day"><div class="thd-date">Apr 5 · Mon</div><div class="thd-slot">🍣 Sushi Teppen omakase — special night</div></div>
+      <div class="th-day"><div class="thd-date">Apr 6 · Mon</div><div class="thd-slot">Arrive Kyoto ~1:48 PM → settle in, Nishiki Market walk, light dinner</div></div>
+      <div class="th-day"><div class="thd-date">Apr 7 · Tue</div><div class="thd-slot">🍤 Kodaiji Tantora — Higashiyama evening</div></div>
+      <div class="th-day"><div class="thd-date">Apr 8 · Wed</div><div class="thd-slot">🥩 Kyoto Yakiniku enen, Pontocho (2 min walk)</div></div>
+      <div class="th-day"><div class="thd-date">Apr 9 · Thu</div><div class="thd-slot">Checkout → Shinkansen 1:30 PM → Tokyo night</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1: LOGISTICS
+  ══════════════════════════════════════════════ -->
+  <div class="section-head">
+    <div class="sh-label">Section 1</div>
+    <h2>Logistics</h2>
+  </div>
+
+  <!-- Shinkansen -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#9b2335;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🚅</div>
+        <div>
+          <div class="bc-name">Shinkansen — Green Car (First Class) · 4 passengers</div>
+          <div class="bc-sub">Tokaido Shinkansen · Nozomi · Tokyo Station ↔ Kyoto Station</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Outbound</div><div class="div">Apr 6 · Depart 11:33 AM → Arrive ~1:48 PM</div></div>
+        <div class="bc-detail-item"><div class="dil">Return</div><div class="div">Apr 9 · Depart 1:30 PM → Arrive ~3:45 PM</div></div>
+        <div class="bc-detail-item"><div class="dil">Estimated Cost</div><div class="div">~¥156,700 (~$1,045) · 4 pax round trip · Green Car</div></div>
+      </div>
+      <div class="bc-note">Register on Smart EX, add credit card, search Tokyo → Kyoto, select <strong>Green Car</strong>, choose <strong>Nozomi</strong>. Book both legs now — April sakura season and Green Cars sell out months ahead. QR code boarding, no paper ticket. Free changes before departure.</div>
+      <div class="bc-actions">
+        <a href="https://smart-ex.jp/en/" target="_blank" class="btn-book">Book on Smart EX →</a>
+        <a href="https://shinkansen2.jr-central.co.jp/RSV_P/smart_en_new_entry_index.jsp" target="_blank" class="btn-alt">Register first →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kyoto Station Transfer -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#94a3b8;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🚕</div>
+        <div>
+          <div class="bc-name">Kyoto Station → The Chapter Kyoto</div>
+          <div class="bc-sub">3–4 km south of hotel · Not walkable with luggage</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-free">No Booking Needed</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Best Option</div><div class="div">Taxi — ¥1,500 · ~15 min</div></div>
+        <div class="bc-detail-item"><div class="dil">Transit Option</div><div class="div">Karasuma Line → Shijo, then Hankyu to Kyoto-Kawaramachi · ~20 min</div></div>
+        <div class="bc-detail-item"><div class="dil">Apr 6 Timing</div><div class="div">Arrive ~1:48 PM · Check-in opens 3 PM · plenty of time</div></div>
+      </div>
+      <div class="bc-note">Grab a taxi at Kyoto Station's taxi stand (Karasuma exit, ground floor). With four people and luggage, taxi is easier and splits to ~¥375/person. Apr 9 reverse: allow 20 min to reach Kyoto Station for 1:30 PM train.</div>
+    </div>
+  </div>
+
+  <!-- Apr 9 Tokyo Hotel -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#9b2335;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🏨</div>
+        <div>
+          <div class="bc-name">Apr 9 Night — Tokyo Hotel (1 night)</div>
+          <div class="bc-sub">Near Haneda (HND) or central Tokyo · Apr 10 flight departs 6:05 PM</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Check-in</div><div class="div">Apr 9 · arrive Tokyo ~3:45 PM</div></div>
+        <div class="bc-detail-item"><div class="dil">Check-out</div><div class="div">Apr 10 · by noon · HND by 4 PM</div></div>
+        <div class="bc-detail-item"><div class="dil">Suggestion</div><div class="div">ANA Crowne Plaza HND or Marriott near Shinagawa (Bonvoy points)</div></div>
+      </div>
+      <div class="bc-note">Use Marriott Bonvoy or Hilton — 1 night, 4 people (2 rooms). Haneda area hotels (ANA Crowne Plaza, Sheraton Grand Haneda) are most convenient for the morning flight. Or stay central (Shinagawa Marriott) and taxi to HND in ~30 min.</div>
+      <div class="bc-actions">
+        <a href="https://www.marriott.com/search/findHotels.mi?destinationAddress=Haneda+Airport+Tokyo+Japan&fromDate=04%2F09%2F2027&toDate=04%2F10%2F2027&numberOfRooms=2" target="_blank" class="btn-book">Search Marriott →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suica Cards -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#16a34a;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">💳</div>
+        <div>
+          <div class="bc-name">Suica IC Cards (4 cards)</div>
+          <div class="bc-sub">Works on all trains, buses, and most convenience stores</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-free">Get at HND on Arrival</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Where</div><div class="div">Ticket vending machines at Haneda Airport on arrival</div></div>
+        <div class="bc-detail-item"><div class="dil">Load</div><div class="div">¥5,000–10,000 each to start</div></div>
+        <div class="bc-detail-item"><div class="dil">Cost</div><div class="div">¥500 deposit per card, refundable</div></div>
+      </div>
+      <div class="bc-note">One card each. Works everywhere — Shinkansen non-reserved cars, Tokyo Metro, Kyoto buses, 7-Eleven. Can top up at any station or convenience store. Add to Apple Wallet/Google Pay if preferred (no deposit needed for digital version).</div>
+    </div>
+  </div>
+
+  <div class="divider"><span>Section 2 · Restaurants</span></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2: RESTAURANTS
+  ══════════════════════════════════════════════ -->
+  <div class="section-head" style="margin-top:0;">
+    <div class="sh-label">Tokyo · Apr 2–6 · Book at least 2–3 months ahead</div>
+    <h2>Tokyo Restaurants</h2>
+  </div>
+
+  <!-- Zauo -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#1e40af;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🎣</div>
+        <div>
+          <div class="bc-name">Zauo Shibuya — Live Fishing Restaurant</div>
+          <div class="bc-sub">1-19-3 Jinnan, Shibuya-ku · 6 min from Shibuya Station (B1F)</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Night</div><div class="div">Apr 3 (Sat) · Evening · Dinner</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Weekends: 4:00 PM–11:00 PM · Allow 2 hrs</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥3,000–¥8,000+/person · +¥418 table charge</div></div>
+      </div>
+      <div class="bc-note">Fish from indoor seawater tanks — your catch is cooked on the spot (sashimi, grilled, etc.). Standard set ¥4,400 (3 fishing cards). Spiny lobster courses ¥11,000+. Weekend happy hour 4–5 PM: ¥500 off select catches. <strong>⚠️ Restaurant closes June 10, 2027 — April window is fine.</strong> 15-min late = auto-cancel.</div>
+      <div class="bc-actions">
+        <a href="https://www.tablecheck.com/en/japan/restaurants/zauo-shibuya/" target="_blank" class="btn-book">Book on TableCheck →</a>
+        <a href="https://www.zauo.com/shibuya/" target="_blank" class="btn-alt">Restaurant Site →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wagyu Kokon -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#c9973a;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🥩</div>
+        <div>
+          <div class="bc-name">Wagyu Yakiniku Kokon</div>
+          <div class="bc-sub">Nishiazabu, Minato-ku · 10 min walk from Airbnb</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Night</div><div class="div">Apr 4 (Sun) · Evening · Dinner</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Dinner from ~6 PM · Allow 2 hrs</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥10,000+/person · ~¥40,000–50,000 for 4</div></div>
+      </div>
+      <div class="bc-note">All-private rooms, dedicated table griller, A5 Tottori &amp; Kobe wagyu omakase courses. English menus. The closest high-end yakiniku to the Airbnb — could walk back after dinner. Perfect for a relaxed family group meal.</div>
+      <div class="bc-actions">
+        <a href="https://www.tablecheck.com/en/japan/search?query=Wagyu+Yakiniku+Kokon+Tokyo" target="_blank" class="btn-book">Search TableCheck →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sushi Teppen -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#9b2335;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🍣</div>
+        <div>
+          <div class="bc-name">Sushi Teppen — Omakase Counter</div>
+          <div class="bc-sub">Shibuya · English-guided omakase for international guests</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Night</div><div class="div">Apr 5 (Mon) · Evening · Special Dinner</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Evening seatings · Allow 2–2.5 hrs</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥10,000–¥23,000/person depending on course</div></div>
+      </div>
+      <div class="bc-note">Counter omakase explicitly built for international visitors — chef explains every piece in English. 5.0★ / 950+ reviews. Best option for a group where not everyone has done a full omakase before. Last Tokyo dinner before the Kyoto move.</div>
+      <div class="bc-actions">
+        <a href="https://www.pocketconcierge.jp/en/restaurants?search=Sushi+Teppen+Shibuya" target="_blank" class="btn-book">Book via Pocket Concierge →</a>
+        <a href="https://www.tablecheck.com/en/japan/search?query=Sushi+Teppen+Shibuya" target="_blank" class="btn-alt">Also on TableCheck →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tempura Motoyoshi -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#1a1a2e;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🍤</div>
+        <div>
+          <div class="bc-name">Tempura Motoyoshi ★★</div>
+          <div class="bc-sub">Shibuya / Ebisu · Michelin 2-star · Omakase counter</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-optional">Optional · Special Occasion</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Night</div><div class="div">Apr 4 or 5 · replace one of the above</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Evening seatings · Allow 2 hrs</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥24,000+/person · ~¥96,000+ for 4</div></div>
+      </div>
+      <div class="bc-note">The pinnacle of tempura in Tokyo — intimate counter, extraordinary seasonal ingredients, chef's pace. Reserve via TableAll or hotel concierge. Hardest to get of the Tokyo options.</div>
+      <div class="bc-actions">
+        <a href="https://tableall.com/en/restaurants/tempura-motoyoshi" target="_blank" class="btn-book">Book via TableAll →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tempura Mashiro -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#94a3b8;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🍤</div>
+        <div>
+          <div class="bc-name">天婦羅ましろ — Tempura Mashiro</div>
+          <div class="bc-sub">Shibuya Stream · Mid-tier omakase courses</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-optional">Alternative to Motoyoshi</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Night</div><div class="div">Apr 4 or 5 · if Motoyoshi unavailable</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Evening · Allow 1.5–2 hrs</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥6,000–¥8,800/person · ~¥28,000–35,000 for 4</div></div>
+      </div>
+      <div class="bc-note">Shibuya Stream location — excellent quality at a more approachable price point. Good fallback if Motoyoshi is booked out.</div>
+      <div class="bc-actions">
+        <a href="https://www.tablecheck.com/en/japan/search?query=%E5%A4%A9%E5%A9%A6%E7%BE%85%E3%81%BE%E3%81%97%E3%82%8D+Shibuya" target="_blank" class="btn-book">Search TableCheck →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span>Kyoto Restaurants · Apr 6–9</span></div>
+
+  <!-- Kodaiji Tantora -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#1a1a2e;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🍤</div>
+        <div>
+          <div class="bc-name">Kodaiji Tantora — Tempura Kaiseki</div>
+          <div class="bc-sub">Higashiyama, Kyoto · Near Kodaiji Temple &amp; Ninenzaka</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Night</div><div class="div">Apr 7 (Tue) · first full Kyoto evening</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Evening · Allow 2–2.5 hrs · walk Ninenzaka after</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥8,800–¥24,200+/person · courses vary</div></div>
+      </div>
+      <div class="bc-note">Tempura meets kaiseki in Kyoto's most beautiful neighborhood. Walk the stone-paved Ninenzaka and Sannenzaka cobblestone lanes after dinner while they're lit up at night. 15 min taxi from The Chapter Kyoto.</div>
+      <div class="bc-actions">
+        <a href="https://www.tablecheck.com/en/japan/search?query=Kodaiji+Tantora+Kyoto" target="_blank" class="btn-book">Book via TableCheck →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kyoto Yakiniku enen -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#c9973a;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🥩</div>
+        <div>
+          <div class="bc-name">Kyoto Yakiniku enen — Pontocho</div>
+          <div class="bc-sub">Pontocho Alley · 2 min walk from The Chapter Kyoto</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Night</div><div class="div">Apr 8 (Wed) · walk back to hotel after</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Evening · 2 hrs · stroll Pontocho before/after</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥7,700–¥12,000/person · ~¥32,000–48,000 for 4</div></div>
+      </div>
+      <div class="bc-note">80+ year old machiya (townhouse) on Pontocho Alley — Kuroge Wagyu + niku-zushi (seared beef sushi). Walk out the door, turn left, walk 2 min back to the hotel. The most convenient dinner of the trip.</div>
+      <div class="bc-actions">
+        <a href="https://tableall.com/en/restaurants?search=yakiniku+enen+pontocho+kyoto" target="_blank" class="btn-book">Book via TableAll →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ten no Meshi -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#94a3b8;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🍤</div>
+        <div>
+          <div class="bc-name">Kyoto Tempura Ten no Meshi — Gion</div>
+          <div class="bc-sub">Gion, Kyoto · Lively counter, courses &amp; tendon bowls</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-optional">Optional · Casual Lunch</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Time</div><div class="div">Apr 7 or 8 · Lunch · after Fushimi Inari or Gion walk</div></div>
+        <div class="bc-detail-item"><div class="dil">Time</div><div class="div">Lunch from 11:30 AM · walk-in or same-day</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥3,080–¥9,350/person · very accessible</div></div>
+      </div>
+      <div class="bc-note">Casual and fun — great for a mid-day stop in the Gion area. Right in the neighborhood after morning temple visits. Walk-in friendly but lines on weekends; go just before noon to avoid the wait.</div>
+    </div>
+  </div>
+
+  <div class="divider"><span>Section 3 · Activities</span></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3: ACTIVITIES
+  ══════════════════════════════════════════════ -->
+  <div class="section-head" style="margin-top:0;">
+    <div class="sh-label">Section 3</div>
+    <h2>Activities &amp; Experiences</h2>
+  </div>
+
+  <!-- Kart Tour -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#16a34a;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🏎️</div>
+        <div>
+          <div class="bc-name">Tokyo Street Kart Tour — Banana Kart Japan</div>
+          <div class="bc-sub">4 Chome-25-6 Yotsuya, Shinjuku City · Booked via Headout</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-booked">✓ Booked · Date TBD</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Day</div><div class="div">Apr 3 or 4 · Morning · ~2–3 hrs</div></div>
+        <div class="bc-detail-item"><div class="dil">Start Time</div><div class="div">Morning slots (9–10 AM) are best — less traffic</div></div>
+        <div class="bc-detail-item"><div class="dil">Required Docs</div><div class="div">IDP + driver's license + passport — all 3 required per driver</div></div>
+      </div>
+      <div class="bc-note"><strong>⚠️ IDPs are MANDATORY — apply at AAA before departure.</strong> Tour winds through Tokyo's streets in Mario-style karts behind a guide. After the morning tour, the rest of the day is free for Shibuya/Harajuku (kart meet point is in Shinjuku — well positioned).</div>
+      <div class="bc-actions">
+        <a href="https://concierge.headout.com/dcDYGRh9" target="_blank" class="btn-confirmed">✓ Already Booked</a>
+        <a href="https://concierge.headout.com/dcDYGRh9" target="_blank" class="btn-alt">Pick a Date →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- teamLab -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#9b2335;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🌌</div>
+        <div>
+          <div class="bc-name">teamLab — Immersive Digital Art</div>
+          <div class="bc-sub">teamLab Planets (Toyosu) or teamLab Borderless (Azabudai Hills)</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-book">⚡ Book Now</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Day</div><div class="div">Apr 3 or 5 · 2–3 hrs · afternoon or evening</div></div>
+        <div class="bc-detail-item"><div class="dil">Price</div><div class="div">¥3,200/adult · ~¥12,800 for 4</div></div>
+        <div class="bc-detail-item"><div class="dil">Which One</div><div class="div">Borderless (Azabudai Hills) = newer · Planets = wading through water/light</div></div>
+      </div>
+      <div class="bc-note">Completely unlike anything else — walk through rooms of infinite light and color, wade through knee-deep water filled with projections, lie under a galaxy ceiling. <strong>Must book in advance</strong> — April slots sell out weeks ahead. Borderless at Azabudai Hills is the newer, larger facility (opened 2024).</div>
+      <div class="bc-actions">
+        <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" class="btn-book">teamLab Borderless →</a>
+        <a href="https://www.teamlab.art/e/planets/" target="_blank" class="btn-alt">teamLab Planets →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fushimi Inari -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#16a34a;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">⛩️</div>
+        <div>
+          <div class="bc-name">Fushimi Inari-taisha — 10,000 Torii Gates</div>
+          <div class="bc-sub">Fushimi Ward, Kyoto · 10 min by train from Kyoto Station</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-free">Free · No Booking</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Day</div><div class="div">Apr 7 (Tue) · 5:00–7:00 AM · before breakfast</div></div>
+        <div class="bc-detail-item"><div class="dil">Time Needed</div><div class="div">2 hrs for lower gates (the iconic shots) · 4 hrs for summit</div></div>
+        <div class="bc-detail-item"><div class="dil">Getting There</div><div class="div">JR Nara Line from Kyoto Station · 5 min · ¥150 each</div></div>
+      </div>
+      <div class="bc-note">The most photographed spot in Japan — 10,000 vermilion torii gates winding up the mountain. <strong>Go at 5–6 AM</strong> for the iconic crowd-free photos; by 9 AM it's packed with tour buses. Open 24 hours, free. Grab a Suica card to tap through.</div>
+    </div>
+  </div>
+
+  <!-- Arashiyama -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#16a34a;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🎋</div>
+        <div>
+          <div class="bc-name">Arashiyama Bamboo Grove + Tenryu-ji</div>
+          <div class="bc-sub">Arashiyama, Kyoto · 30 min by Hankyu from central Kyoto</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-free">Free (grove) · ¥500 (Tenryu-ji garden)</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Day</div><div class="div">Apr 8 (Wed) · 7:00–9:00 AM · then Tenryu-ji garden</div></div>
+        <div class="bc-detail-item"><div class="dil">Time Needed</div><div class="div">Half day — bamboo grove 30 min, Tenryu-ji 1 hr, Arashiyama district 2 hrs</div></div>
+        <div class="bc-detail-item"><div class="dil">Getting There</div><div class="div">Hankyu to Arashiyama · ~25 min from Kyoto-Kawaramachi (near hotel)</div></div>
+      </div>
+      <div class="bc-note">Walk the bamboo grove at 7 AM before tour groups arrive — the light is magical. Immediately next door, Tenryu-ji Zen garden (¥500) backs onto the bamboo. Walk along the Oi River after. Torokko scenic train also runs through the gorge — worth the 30-min ride if slots available.</div>
+      <div class="bc-actions">
+        <a href="https://www.sagano-kanko.co.jp/en/" target="_blank" class="btn-alt">Torokko Train Tickets →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nishiki Market -->
+  <div class="booking-card">
+    <div class="bc-stripe" style="background:#16a34a;"></div>
+    <div class="bc-body">
+      <div class="bc-top">
+        <div class="bc-icon">🥢</div>
+        <div>
+          <div class="bc-name">Nishiki Market</div>
+          <div class="bc-sub">5 min walk from The Chapter Kyoto · "Kyoto's Kitchen"</div>
+        </div>
+        <div class="bc-badges"><span class="badge b-free">Free · Walk In</span></div>
+      </div>
+      <div class="bc-details">
+        <div class="bc-detail-item"><div class="dil">Suggested Time</div><div class="div">Apr 6 (arrival evening) or any morning 9–11 AM</div></div>
+        <div class="bc-detail-item"><div class="dil">Time Needed</div><div class="div">1–1.5 hrs · 400-year-old covered arcade</div></div>
+        <div class="bc-detail-item"><div class="dil">What to Eat</div><div class="div">Tsukemono pickles · tofu donuts · octopus skewers · fresh mochi</div></div>
+      </div>
+      <div class="bc-note">The best introduction to Kyoto food culture — walk the covered arcade, graze on everything. Go mid-morning for best selection; most stalls close by early afternoon. Right outside the hotel's front door.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Japan 2027 · Tokyo &amp; Kyoto · April 1–10 · John, Elizabeth, Taylor &amp; Nicholas Insley · Updated December 2026</footer>
+
+</body>
+</html>
