@@ -89,7 +89,33 @@
     .bc-details { grid-template-columns: 1fr 1fr; }
     .page { padding: 20px 12px 40px; }
     .th-grid { grid-template-columns: 1fr 1fr; }
+    .rest-grid { grid-template-columns: 1fr; }
   }
+
+  /* ── Dining Guide ── */
+  .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; scrollbar-width: none; -ms-overflow-style: none; }
+  .cat-tabs::-webkit-scrollbar { display: none; }
+  .ct-btn { flex-shrink: 0; background: #fff; border: 1px solid #e5e0d8; border-radius: 20px; font-size: 12px; font-family: Helvetica, Arial, sans-serif; padding: 7px 16px; cursor: pointer; color: #555; white-space: nowrap; }
+  .ct-btn.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+  .ct-btn:hover:not(.active) { background: #f0ece6; }
+  .rest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+  .rest-tile { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .rest-tile.hidden { display: none; }
+  .rt-top { display: flex; align-items: flex-start; gap: 10px; }
+  .rt-icon { font-size: 22px; flex-shrink: 0; }
+  .rt-info { flex: 1; min-width: 0; }
+  .rt-name { font-size: 14px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; color: #1a1a2e; line-height: 1.3; }
+  .rt-loc { font-size: 11px; color: #888; margin-top: 3px; font-family: Helvetica, Arial, sans-serif; }
+  .rt-city { display: inline-block; font-size: 9px; font-weight: bold; text-transform: uppercase; letter-spacing: .7px; padding: 2px 6px; border-radius: 10px; }
+  .rt-city.tok { background: #dbeafe; color: #1e40af; }
+  .rt-city.kyo { background: #dcfce7; color: #166534; }
+  .rt-pick { font-size: 10px; font-weight: bold; color: #9b2335; font-family: Helvetica, Arial, sans-serif; white-space: nowrap; flex-shrink: 0; }
+  .rt-price { font-size: 12px; font-weight: bold; font-family: Helvetica, Arial, sans-serif; color: #333; }
+  .rt-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rt-tag { font-size: 10px; background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 10px; font-family: Helvetica, Arial, sans-serif; }
+  .rt-note { font-size: 11px; color: #666; line-height: 1.6; font-family: Helvetica, Arial, sans-serif; flex: 1; }
+  .rt-actions { margin-top: 4px; }
+  .btn-sm { font-size: 11px !important; padding: 7px 14px !important; }
 </style>
 </head>
 <body>
@@ -229,7 +255,309 @@
     </div>
   </div>
 
-  <div class="divider"><span>Section 2 · Restaurants</span></div>
+  <div class="divider"><span>Dining Guide</span></div>
+
+  <div class="section-head" style="margin-top:0;">
+    <div class="sh-label">Compare all options · tap a category to filter</div>
+    <h2>Dining Guide</h2>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="ct-btn active" onclick="filterDining(this,'all')">All</button>
+    <button class="ct-btn" onclick="filterDining(this,'sushi')">🍣 Sushi &amp; Omakase</button>
+    <button class="ct-btn" onclick="filterDining(this,'yakiniku')">🥩 Yakiniku</button>
+    <button class="ct-btn" onclick="filterDining(this,'tempura')">🍤 Tempura</button>
+    <button class="ct-btn" onclick="filterDining(this,'experience')">🎣 Experience</button>
+    <button class="ct-btn" onclick="filterDining(this,'casual')">🍜 Casual &amp; Ramen</button>
+  </div>
+
+  <div class="rest-grid">
+
+    <!-- ── SUSHI / OMAKASE ── -->
+    <div class="rest-tile" data-cat="sushi">
+      <div class="rt-top">
+        <div class="rt-icon">🍣</div>
+        <div class="rt-info">
+          <div class="rt-name">Sushi Teppen</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shibuya · 20 min from Airbnb</div>
+        </div>
+        <div class="rt-pick">⭐ Our Pick</div>
+      </div>
+      <div class="rt-price">¥¥¥ · ¥10,000–¥23,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Omakase counter</span><span class="rt-tag">English-guided</span><span class="rt-tag">Foreigner-friendly</span></div>
+      <div class="rt-note">Counter omakase built for international visitors — chef explains every piece in English. 5.0★ / 950+ reviews. Best first omakase choice for the group.</div>
+      <div class="rt-actions"><a href="https://www.pocketconcierge.jp/en/restaurants?search=Sushi+Teppen+Shibuya" target="_blank" class="btn-book btn-sm">Book → Pocket Concierge</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="sushi">
+      <div class="rt-top">
+        <div class="rt-icon">🍣</div>
+        <div class="rt-info">
+          <div class="rt-name">Kyubey Ginza</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Ginza · 30 min from Airbnb</div>
+        </div>
+      </div>
+      <div class="rt-price">¥¥¥¥ · ¥15,000–¥35,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Classic institution</span><span class="rt-tag">Since 1936</span><span class="rt-tag">International guests</span></div>
+      <div class="rt-note">One of Tokyo's most storied sushi counters, known for exceptional service with international guests. Can request English explanation. Iconic Ginza address.</div>
+      <div class="rt-actions"><a href="https://www.tablecheck.com/en/japan/search?query=Kyubey+Ginza" target="_blank" class="btn-book btn-sm">Book → TableCheck</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="sushi">
+      <div class="rt-top">
+        <div class="rt-icon">🍣</div>
+        <div class="rt-info">
+          <div class="rt-name">Sushi Yoshitake ★★★</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Ginza · Michelin 3-star</div>
+        </div>
+        <div class="rt-pick">👑 Splurge</div>
+      </div>
+      <div class="rt-price">¥¥¥¥¥ · ¥55,000+/person</div>
+      <div class="rt-tags"><span class="rt-tag">Michelin 3-star</span><span class="rt-tag">Ultimate splurge</span><span class="rt-tag">Book 3–6 months ahead</span></div>
+      <div class="rt-note">The pinnacle of Tokyo sushi. Book well in advance via Pocket Concierge. ~¥220,000+ for 4 people — if you can get a reservation, it is unforgettable.</div>
+      <div class="rt-actions"><a href="https://www.pocketconcierge.jp/en/" target="_blank" class="btn-book btn-sm">Book → Pocket Concierge</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="sushi">
+      <div class="rt-top">
+        <div class="rt-icon">🐟</div>
+        <div class="rt-info">
+          <div class="rt-name">Tsukiji Outer Market</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Tsukiji · 35 min from Airbnb</div>
+        </div>
+        <div class="rt-pick">🌅 Morning Option</div>
+      </div>
+      <div class="rt-price">¥ · ¥1,500–¥5,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Walk-in</span><span class="rt-tag">Morning only</span><span class="rt-tag">Ultra-fresh</span></div>
+      <div class="rt-note">Arrive 7–8 AM for ultra-fresh counter sushi at dozens of small stalls. No reservation, no ceremony — just the best fish in the world served with rice. Great for a morning excursion on Apr 3 or 4.</div>
+    </div>
+
+    <!-- ── YAKINIKU ── -->
+    <div class="rest-tile" data-cat="yakiniku">
+      <div class="rt-top">
+        <div class="rt-icon">🥩</div>
+        <div class="rt-info">
+          <div class="rt-name">Wagyu Yakiniku Kokon</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Nishiazabu · 10 min from Airbnb</div>
+        </div>
+        <div class="rt-pick">⭐ Our Pick</div>
+      </div>
+      <div class="rt-price">¥¥¥¥ · ¥10,000–¥15,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Private rooms</span><span class="rt-tag">A5 Wagyu</span><span class="rt-tag">Dedicated grill attendant</span></div>
+      <div class="rt-note">All-private rooms, dedicated table grill attendant, Tottori &amp; Kobe A5 wagyu omakase courses. Closest high-end yakiniku to the Airbnb — could walk back after dinner.</div>
+      <div class="rt-actions"><a href="https://www.tablecheck.com/en/japan/search?query=Wagyu+Yakiniku+Kokon+Tokyo" target="_blank" class="btn-book btn-sm">Book → TableCheck</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="yakiniku">
+      <div class="rt-top">
+        <div class="rt-icon">🥩</div>
+        <div class="rt-info">
+          <div class="rt-name">Yakiniku Jumbo Hana Fuduki</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Nishiazabu · 10 min from Airbnb</div>
+        </div>
+        <div class="rt-pick">🏮 Local Classic</div>
+      </div>
+      <div class="rt-price">¥¥¥ · ¥8,000–¥15,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Famous institution</span><span class="rt-tag">Lively atmosphere</span><span class="rt-tag">Near Airbnb</span></div>
+      <div class="rt-note">One of Nishiazabu's most celebrated yakiniku institutions — decades of history, lively open atmosphere, excellent quality. Great backup if Kokon is booked.</div>
+      <div class="rt-actions"><a href="https://www.tablecheck.com/en/japan/search?query=Yakiniku+Jumbo+Nishiazabu" target="_blank" class="btn-book btn-sm">Search TableCheck</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="yakiniku">
+      <div class="rt-top">
+        <div class="rt-icon">🥩</div>
+        <div class="rt-info">
+          <div class="rt-name">Kintan Nishiazabu</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Minami-Aoyama · 15 min from Airbnb</div>
+        </div>
+        <div class="rt-pick">🏃 Easy Option</div>
+      </div>
+      <div class="rt-price">¥¥¥ · ¥5,000–¥8,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Accessible quality</span><span class="rt-tag">Walk-in friendly</span><span class="rt-tag">Group-friendly</span></div>
+      <div class="rt-note">Quality wagyu without booking pressure — same-day reservation usually available. Good fallback if Kokon is fully booked. English menu, international guests are common.</div>
+      <div class="rt-actions"><a href="https://www.tablecheck.com/en/japan/search?query=Kintan+Nishiazabu" target="_blank" class="btn-book btn-sm">Search TableCheck</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="yakiniku">
+      <div class="rt-top">
+        <div class="rt-icon">🥩</div>
+        <div class="rt-info">
+          <div class="rt-name">Kyoto Yakiniku enen</div>
+          <div class="rt-loc"><span class="rt-city kyo">Kyoto</span> · Pontocho · 2 min walk from hotel</div>
+        </div>
+        <div class="rt-pick">⭐ Our Pick (Kyoto)</div>
+      </div>
+      <div class="rt-price">¥¥¥ · ¥7,700–¥12,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">80-year machiya</span><span class="rt-tag">Pontocho Alley</span><span class="rt-tag">Walk back to hotel</span></div>
+      <div class="rt-note">80-year-old Kyoto townhouse on Pontocho's famous lantern-lit alley. Kuroge Wagyu + niku-zushi. Walk out, turn left, back at The Chapter in 2 minutes.</div>
+      <div class="rt-actions"><a href="https://tableall.com/en/restaurants?search=yakiniku+enen+pontocho+kyoto" target="_blank" class="btn-book btn-sm">Book → TableAll</a></div>
+    </div>
+
+    <!-- ── TEMPURA ── -->
+    <div class="rest-tile" data-cat="tempura">
+      <div class="rt-top">
+        <div class="rt-icon">🍤</div>
+        <div class="rt-info">
+          <div class="rt-name">Tempura Motoyoshi ★★</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shibuya/Ebisu · Michelin 2-star</div>
+        </div>
+        <div class="rt-pick">👑 Splurge</div>
+      </div>
+      <div class="rt-price">¥¥¥¥¥ · ¥24,000+/person</div>
+      <div class="rt-tags"><span class="rt-tag">Michelin 2-star</span><span class="rt-tag">Intimate counter</span><span class="rt-tag">Seasonal ingredients</span></div>
+      <div class="rt-note">The pinnacle of Tokyo tempura — extraordinary seasonal ingredients, chef's pace. Reserve 2–3 months ahead via TableAll.</div>
+      <div class="rt-actions"><a href="https://tableall.com/en/restaurants/tempura-motoyoshi" target="_blank" class="btn-book btn-sm">Book → TableAll</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="tempura">
+      <div class="rt-top">
+        <div class="rt-icon">🍤</div>
+        <div class="rt-info">
+          <div class="rt-name">天婦羅ましろ Mashiro</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shibuya Stream</div>
+        </div>
+        <div class="rt-pick">💡 Smart Value</div>
+      </div>
+      <div class="rt-price">¥¥¥ · ¥6,000–¥8,800/person</div>
+      <div class="rt-tags"><span class="rt-tag">Mid-tier omakase</span><span class="rt-tag">Shibuya location</span><span class="rt-tag">Easier to book</span></div>
+      <div class="rt-note">Excellent quality at a more accessible price point. Good fallback if Motoyoshi is fully booked — same Shibuya neighborhood.</div>
+      <div class="rt-actions"><a href="https://www.tablecheck.com/en/japan/search?query=Tempura+Mashiro+Shibuya" target="_blank" class="btn-book btn-sm">Book → TableCheck</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="tempura">
+      <div class="rt-top">
+        <div class="rt-icon">🍤</div>
+        <div class="rt-info">
+          <div class="rt-name">Kodaiji Tantora</div>
+          <div class="rt-loc"><span class="rt-city kyo">Kyoto</span> · Higashiyama · 15 min taxi from hotel</div>
+        </div>
+        <div class="rt-pick">⭐ Our Pick (Kyoto)</div>
+      </div>
+      <div class="rt-price">¥¥¥ · ¥8,800–¥24,200+/person</div>
+      <div class="rt-tags"><span class="rt-tag">Tempura kaiseki</span><span class="rt-tag">Evening stone-lantern walk</span><span class="rt-tag">Beautiful neighborhood</span></div>
+      <div class="rt-note">Tempura meets kaiseki beside Kodaiji Temple. Walk the stone-paved Ninenzaka and Sannenzaka cobblestone lanes after dinner while they're lit at night.</div>
+      <div class="rt-actions"><a href="https://www.tablecheck.com/en/japan/search?query=Kodaiji+Tantora+Kyoto" target="_blank" class="btn-book btn-sm">Book → TableCheck</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="tempura">
+      <div class="rt-top">
+        <div class="rt-icon">🍤</div>
+        <div class="rt-info">
+          <div class="rt-name">Ten no Meshi Gionhonten</div>
+          <div class="rt-loc"><span class="rt-city kyo">Kyoto</span> · Gion · Near Fushimi Inari area</div>
+        </div>
+        <div class="rt-pick">🌅 Casual Lunch</div>
+      </div>
+      <div class="rt-price">¥¥ · ¥3,080–¥9,350/person</div>
+      <div class="rt-tags"><span class="rt-tag">Walk-in friendly</span><span class="rt-tag">Courses &amp; tendon bowls</span><span class="rt-tag">Lively counter</span></div>
+      <div class="rt-note">Casual and fun — great for a mid-day stop after temple visits. Arrive just before noon to skip the queue. Right in the Gion area.</div>
+    </div>
+
+    <!-- ── EXPERIENCE ── -->
+    <div class="rest-tile" data-cat="experience">
+      <div class="rt-top">
+        <div class="rt-icon">🎣</div>
+        <div class="rt-info">
+          <div class="rt-name">Zauo Shibuya — Live Fishing</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shibuya · BOOKED ✓</div>
+        </div>
+        <div class="rt-pick">✓ Booked</div>
+      </div>
+      <div class="rt-price">¥¥ · ¥3,000–¥8,000+/person</div>
+      <div class="rt-tags"><span class="rt-tag">Fish from live tanks</span><span class="rt-tag">Cook to order</span><span class="rt-tag">Closes June 2027 ⚠️</span></div>
+      <div class="rt-note">Catch fish from indoor seawater tanks — grilled, sashimi, or fried on the spot. Great group energy. Last chance before it closes for construction in June 2027.</div>
+      <div class="rt-actions"><a class="btn-confirmed btn-sm" style="cursor:default;">✓ Already Booked</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="experience">
+      <div class="rt-top">
+        <div class="rt-icon">🌌</div>
+        <div class="rt-info">
+          <div class="rt-name">teamLab Borderless</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Azabudai Hills · Near Hiroo</div>
+        </div>
+        <div class="rt-pick">⭐ Don't Miss</div>
+      </div>
+      <div class="rt-price">¥¥ · ¥3,200/person (~¥12,800 for 4)</div>
+      <div class="rt-tags"><span class="rt-tag">Immersive digital art</span><span class="rt-tag">2–3 hrs</span><span class="rt-tag">Book ahead</span></div>
+      <div class="rt-note">Walk through rooms of infinite light and color — unlike anything else. Opened 2024, newer and larger than Planets. Book now, April slots sell out early.</div>
+      <div class="rt-actions"><a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" class="btn-book btn-sm">Book → teamlab.art</a></div>
+    </div>
+
+    <div class="rest-tile" data-cat="experience">
+      <div class="rt-top">
+        <div class="rt-icon">🎮</div>
+        <div class="rt-info">
+          <div class="rt-name">Uobei High-Speed Sushi</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shibuya Dogenzaka · Walk-in only</div>
+        </div>
+        <div class="rt-pick">🎮 Fun Quickie</div>
+      </div>
+      <div class="rt-price">¥ · ¥165–¥500/plate</div>
+      <div class="rt-tags"><span class="rt-tag">Touch-panel ordering</span><span class="rt-tag">High-speed delivery</span><span class="rt-tag">No booking needed</span></div>
+      <div class="rt-note">Order on a touch screen, your plates arrive in 30 seconds on a mini high-speed train. Fun and chaotic — great for a quick casual lunch between activities.</div>
+    </div>
+
+    <!-- ── CASUAL / RAMEN ── -->
+    <div class="rest-tile" data-cat="casual">
+      <div class="rt-top">
+        <div class="rt-icon">🍜</div>
+        <div class="rt-info">
+          <div class="rt-name">Ichiran Ramen</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Multiple locations · Shibuya, Shinjuku</div>
+        </div>
+        <div class="rt-pick">🍜 Must-Try</div>
+      </div>
+      <div class="rt-price">¥ · ¥1,000–¥2,000/person</div>
+      <div class="rt-tags"><span class="rt-tag">Solo booth seating</span><span class="rt-tag">Customize your bowl</span><span class="rt-tag">Walk-in</span></div>
+      <div class="rt-note">The solo-booth ramen experience — everyone in their own partition, customize richness/spice/garlic/noodle firmness on a slip of paper. The closest thing to a ramen ceremony.</div>
+    </div>
+
+    <div class="rest-tile" data-cat="casual">
+      <div class="rt-top">
+        <div class="rt-icon">🍜</div>
+        <div class="rt-info">
+          <div class="rt-name">Ramen Fuunji</div>
+          <div class="rt-loc"><span class="rt-city tok">Tokyo</span> · Shinjuku · Famous tsukemen</div>
+        </div>
+        <div class="rt-pick">🏆 Best Ramen</div>
+      </div>
+      <div class="rt-price">¥ · ¥900–¥1,500/person</div>
+      <div class="rt-tags"><span class="rt-tag">Tsukemen (dipping ramen)</span><span class="rt-tag">Arrive at opening</span><span class="rt-tag">Queue for it</span></div>
+      <div class="rt-note">One of Tokyo's most celebrated tsukemen shops. Go at 11 AM when it opens to beat the queue. The concentrated dipping broth is extraordinary — worth the detour to Shinjuku.</div>
+    </div>
+
+    <div class="rest-tile" data-cat="casual">
+      <div class="rt-top">
+        <div class="rt-icon">🏮</div>
+        <div class="rt-info">
+          <div class="rt-name">Nishiki Market Grazing</div>
+          <div class="rt-loc"><span class="rt-city kyo">Kyoto</span> · Central · 5 min walk from hotel</div>
+        </div>
+        <div class="rt-pick">🏮 Arrival Evening</div>
+      </div>
+      <div class="rt-price">¥ · ¥200–¥1,000/snack</div>
+      <div class="rt-tags"><span class="rt-tag">400-year-old arcade</span><span class="rt-tag">Walk &amp; graze</span><span class="rt-tag">Kyoto food culture</span></div>
+      <div class="rt-note">Walk the covered market and graze on tofu donuts, pickles, fresh mochi, octopus skewers. Perfect for the Apr 6 Kyoto arrival evening — 5 min from The Chapter.</div>
+    </div>
+
+  </div>
+
+  <script>
+  function filterDining(btn, cat) {
+    document.querySelectorAll('.ct-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.rest-tile').forEach(function(tile) {
+      if (cat === 'all' || tile.dataset.cat === cat) {
+        tile.classList.remove('hidden');
+      } else {
+        tile.classList.add('hidden');
+      }
+    });
+  }
+  </script>
+
+  <div class="divider"><span>Section 2 · Detailed Booking Cards</span></div>
 
   <!-- ═══════════════════════════════════════════
        SECTION 2: RESTAURANTS
